@@ -136,6 +136,8 @@ const featureHeroLinkSuffix: Record<FeatureKey, string> = {
     " Mağaza bağlantısı [entegrasyonlar](/ozellikler/entegrasyonlar); abonelik kurmadan önce [hazırlık rehberi](/blog/shopify-abonelik-oncesi).",
   integrations:
     " Kurulum sonrası [ürün sayfamızdaki](/urun) modüller ve [fiyatlandırma](/fiyatlandirma) netleşir.",
+  mobileApp:
+    " Uygulama içinde [abonelik vitrini](/ozellikler/abonelik-vitrini) ve [bildirimler](/ozellikler/bildirimler) aynı altyapıyla çalışır.",
 };
 
 const verticalRelatedSectors: Record<SubscriptionVerticalKey, SubscriptionVerticalKey[]> = {
@@ -197,6 +199,7 @@ const featureRelatedFeatures: Record<FeatureKey, FeatureKey[]> = {
   pause: ["recovery", "billing"],
   billing: ["recovery", "integrations"],
   integrations: ["billing", "plans"],
+  mobileApp: ["storefront", "notifications"],
 };
 
 const featureRelatedSectors: Record<FeatureKey, SubscriptionVerticalKey[]> = {
@@ -210,6 +213,7 @@ const featureRelatedSectors: Record<FeatureKey, SubscriptionVerticalKey[]> = {
   pause: ["protein", "beauty"],
   billing: ["grocery", "householdEssentials", "petFood"],
   integrations: ["coffee", "grocery"],
+  mobileApp: ["coffee", "petFood"],
 };
 
 const featureRelatedBlog: Record<FeatureKey, string[]> = {
@@ -223,6 +227,7 @@ const featureRelatedBlog: Record<FeatureKey, string[]> = {
   pause: ["churn-azaltma-10-yol"],
   billing: ["mrr-tekrarlayan-gelir-hesaplama"],
   integrations: ["shopify-abonelik-oncesi"],
+  mobileApp: ["churn-azaltma-10-yol"],
 };
 
 function buildVerticalInternalLinks(key: SubscriptionVerticalKey): MarketingInternalLinks {

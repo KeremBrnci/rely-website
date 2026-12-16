@@ -25,6 +25,7 @@ import {
   RefreshCw,
   ShieldCheck,
   ShoppingBasket,
+  Smartphone,
   Sparkles,
   Ticket,
   UserRound,
@@ -70,6 +71,7 @@ const featureMenuIcon: Record<FeatureMenuIcon, LucideIcon> = {
   integrations: Plug,
   portal: UserRound,
   scale: Layers,
+  mobile: Smartphone,
 };
 
 const sectorMenuIcon: Record<HomeVerticalIcon, LucideIcon> = {

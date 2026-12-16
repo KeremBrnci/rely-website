@@ -38,6 +38,7 @@ export type HeroGlowKey =
   | "feature-storefront"
   | "feature-management"
   | "feature-notifications"
+  | "feature-mobileApp"
   | "vertical-coffee"
   | "vertical-beauty"
   | "vertical-supplements"
@@ -243,6 +244,12 @@ export const heroGlowPresets: Record<HeroGlowKey, HeroGlowPreset> = {
       { position: "-top-12 -left-10", size: "size-[min(13rem,32vw)]", color: rose, opacity: 0.4, blur: "blur-[54px]" },
     ],
   },
+  "feature-mobileApp": {
+    blobs: [
+      { position: "-bottom-24 -right-16", size: "size-[min(26rem,62vw)]", color: primary, opacity: 0.5 },
+      { position: "top-[16%] -left-12", size: "size-[min(14rem,34vw)]", color: teal, opacity: 0.42, blur: "blur-[58px]" },
+    ],
+  },
 
   "vertical-coffee": {
     blobs: [
@@ -341,7 +348,8 @@ export function getFeatureHeroGlow(
     | "recovery"
     | "pause"
     | "billing"
-    | "integrations",
+    | "integrations"
+    | "mobileApp",
 ): HeroGlowKey {
   return `feature-${key}` as HeroGlowKey;
 }

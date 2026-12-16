@@ -2,6 +2,11 @@
 
 import { useEffect } from "react";
 
+const SCROLL_DURATION_MS = 900;
+
+const easeInOutCubic = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
 /**
  * Hash ile gelen sayfa geçişlerinde hedefe yumuşak kaydırır.
  *
@@ -12,6 +17,7 @@ export function SmoothHashScroll() {
   useEffect(() => {
     const timeouts: number[] = [];
     let frameId = 0;
+    let animationId = 0;
     const previousRestoration =
       "scrollRestoration" in history ? history.scrollRestoration : undefined;
 
@@ -34,25 +40,52 @@ export function SmoothHashScroll() {
     const clearScheduled = () => {
       for (const id of timeouts) window.clearTimeout(id);
       timeouts.length = 0;
+      window.cancelAnimationFrame(animationId);
+    };
+
+    /** Native `smooth` tarayıcıya göre anlık atlayabildiği için süreli animasyon. */
+    const scrollToTarget = (target: HTMLElement) => {
+      const scrollMargin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const destination = Math.max(
+        0,
+        target.getBoundingClientRect().top + window.scrollY - scrollMargin,
+      );
+
+      window.cancelAnimationFrame(animationId);
+
+      if (motion() === "auto") {
+        window.scrollTo({ top: destination, left: 0, behavior: "auto" });
+        return;
+      }
+
+      const start = window.scrollY;
+      const distance = destination - start;
+      const startedAt = performance.now();
+
+      const step = (now: number) => {
+        const progress = Math.min(1, (now - startedAt) / SCROLL_DURATION_MS);
+        window.scrollTo({
+          top: start + distance * easeInOutCubic(progress),
+          left: 0,
+          behavior: "auto",
+        });
+        if (progress < 1) animationId = window.requestAnimationFrame(step);
+      };
+
+      animationId = window.requestAnimationFrame(step);
     };
 
     const scrollToHash = (fromTop: boolean) => {
       const target = getTarget();
       if (!target) return;
 
-      const behavior = motion();
-
-      if (fromTop && behavior === "smooth") {
+      if (fromTop && motion() === "smooth") {
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-        timeouts.push(
-          window.setTimeout(() => {
-            target.scrollIntoView({ behavior, block: "start" });
-          }, 60),
-        );
+        timeouts.push(window.setTimeout(() => scrollToTarget(target), 60));
         return;
       }
 
-      target.scrollIntoView({ behavior, block: "start" });
+      scrollToTarget(target);
     };
 
     const runInitial = () => {
@@ -101,7 +134,8 @@ export function SmoothHashScroll() {
       if (window.location.hash !== href) {
         history.pushState(null, "", href);
       }
-      target.scrollIntoView({ behavior: motion(), block: "start" });
+      clearScheduled();
+      scrollToTarget(target);
     };
 
     window.addEventListener("hashchange", onHashChange);

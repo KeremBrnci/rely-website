@@ -22,7 +22,8 @@ export type FeatureKey =
   | "recovery"
   | "pause"
   | "billing"
-  | "integrations";
+  | "integrations"
+  | "mobileApp";
 
 /** Özellik sayfası içeriği — çözüm sayfası şablonuyla aynı bölümleri kullanır. */
 export type FeatureContent = Omit<SolutionContent, "key">;
@@ -851,6 +852,91 @@ export const featuresContent: Record<FeatureKey, FeatureContent> = {
       ],
     },
   },
+
+  mobileApp: {
+    href: routes.features.mobileApp,
+    meta: {
+      title: "Mobil Uygulama — RELY Subs özellikleri",
+      description:
+        "Native iOS ve Android uygulama desteğiyle abonelik süreçlerinizi markanıza özel mobil uygulama olarak App Store ve Google Play'de yayınlayın.",
+    },
+    hero: {
+      eyebrow: "Özellik · Mobil Uygulama",
+      title: "Aboneliklerinizi markanıza özel uygulamaya taşıyın",
+      titleEmphasis: "markanıza özel uygulamaya",
+      subtitle:
+        "RELY'nin native mobil uygulama desteğiyle abonelik deneyiminizi kendi markanızla App Store ve Google Play'de yayınlayın. Müşterileriniz aboneliklerini cebinden yönetsin.",
+      primaryCta,
+      secondaryCta,
+    },
+    outcome: {
+      problemLabel: "Sorun",
+      problem:
+        "Abonelik yönetimi yalnızca web'de kalınca müşteriye ulaşmak e-posta ve reklama bağımlı hale gelir.",
+      solutionLabel: "Sonuç",
+      solution:
+        "Markanıza özel uygulama ve anlık bildirimlerle aboneye doğrudan ulaşır, yenileme ve tekrar satın almayı güçlendirirsiniz.",
+    },
+    features: {
+      intro: {
+        eyebrow: "Neler sunar",
+        title: "Native abonelik uygulaması",
+        titleEmphasis: "abonelik uygulaması",
+        description: "Web'deki abonelik altyapınız, markanızın uygulamasında aynı şekilde çalışır.",
+      },
+      items: [
+        {
+          id: "mobile-app-branded",
+          icon: "sparkles",
+          title: "Markanıza özel uygulama",
+          description:
+            "Logo, renk ve mağaza kimliğinizle iOS ve Android'de kendi uygulamanız olarak yayınlanır.",
+        },
+        {
+          id: "mobile-app-self-service",
+          icon: "layers",
+          title: "Uygulama içi abonelik yönetimi",
+          description:
+            "Müşteriler abonelik oluşturur, plan ve teslimat tarihini değiştirir, duraklatır ve kart bilgisini günceller.",
+        },
+        {
+          id: "mobile-app-sync",
+          icon: "workflow",
+          title: "Tek altyapı, senkron veri",
+          description:
+            "Uygulama, panel ve mağazanız aynı RELY altyapısını kullanır; abonelik ve sipariş verisi her kanalda günceldir.",
+        },
+      ],
+    },
+    steps: {
+      intro: {
+        eyebrow: "Nasıl çalışır",
+        title: "Üç adımda uygulamanızı yayınlayın",
+        titleEmphasis: "uygulamanızı yayınlayın",
+        description: "Markanızı tanımlayın, abonelik akışlarını bağlayın ve mağazalarda yayına alın.",
+      },
+      items: [
+        {
+          id: "mobile-app-step-1",
+          step: "01",
+          title: "Marka kimliğini tanımlayın",
+          description: "Logo, renk ve uygulama adını belirleyin.",
+        },
+        {
+          id: "mobile-app-step-2",
+          step: "02",
+          title: "Abonelik akışlarını bağlayın",
+          description: "Mevcut plan, ürün ve tahsilat ayarlarınız uygulamaya aktarılır.",
+        },
+        {
+          id: "mobile-app-step-3",
+          step: "03",
+          title: "Mağazalarda yayınlayın",
+          description: "Uygulamanız App Store ve Google Play'de markanız adına yayına alınır.",
+        },
+      ],
+    },
+  },
 };
 
 export const featuresOrder: FeatureKey[] = [
@@ -864,4 +950,5 @@ export const featuresOrder: FeatureKey[] = [
   "pause",
   "billing",
   "integrations",
+  "mobileApp",
 ];

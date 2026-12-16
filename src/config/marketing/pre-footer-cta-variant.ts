@@ -24,6 +24,7 @@ export type PreFooterCtaVariantKey =
   | "feature-storefront"
   | "feature-management"
   | "feature-notifications"
+  | "feature-mobileApp"
   | "vertical-coffee"
   | "vertical-beauty"
   | "vertical-supplements"
@@ -267,6 +268,10 @@ export const preFooterCtaVariants: Record<PreFooterCtaVariantKey, PreFooterCtaVa
     key: "feature-notifications",
     glows: [blob("-bottom-28 right-[12%]", "size-[min(28rem,68vw)]", tealGlow, 0.44)],
   },
+  "feature-mobileApp": {
+    key: "feature-mobileApp",
+    glows: [blob("-bottom-30 right-[10%]", "size-[min(30rem,72vw)]", primaryGlow, 0.46)],
+  },
   "vertical-coffee": {
     key: "vertical-coffee",
     glows: [
@@ -417,6 +422,7 @@ const featurePathToKey: Record<string, PreFooterCtaVariantKey> = {
   [routes.features.storefront]: "feature-storefront",
   [routes.features.management]: "feature-management",
   [routes.features.notifications]: "feature-notifications",
+  [routes.features.mobileApp]: "feature-mobileApp",
 };
 
 const verticalPathToKey: Record<string, PreFooterCtaVariantKey> = {

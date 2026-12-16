@@ -39,7 +39,7 @@ export const marketingCardStorageComplianceAnswer =
   "Kart saklama destekleyen sanal POS'unuzla token'lı tekrarlayan tahsilat kurulur. Kart bilgileri RELY'de değil, ödeme kuruluşunuzda saklanır; PCI-DSS uyumlu altyapı üzerinden işlem yapılır.";
 
 /** Aylık sabit platform ücreti (fiyatlandırma sayfası + SSS). */
-export const marketingPlatformMonthlyFee = "12.990 ₺";
+export const marketingPlatformMonthlyFee = "17.900 ₺";
 
 export const marketingPlatformMonthlyFeePerMonthLabel = `${marketingPlatformMonthlyFee} / ay platform ücreti`;
 
@@ -58,23 +58,21 @@ export type MarketingSuccessFeeTier = {
 };
 
 export const marketingSuccessFeeTiers: readonly MarketingSuccessFeeTier[] = [
-  {
-    range: "₺0 – ₺1.000.000",
-    rate: "Sabit ücret",
-    flat: true,
-    note: "Başarı Payı uygulanmaz",
-  },
-  { range: "₺1.000.001 – ₺5.000.000", rate: "%2,29" },
-  { range: "₺5.000.001 – ₺10.000.000", rate: "%1,99" },
-  { range: "₺10.000.001 – ₺20.000.000", rate: "%1,79" },
-  { range: "₺20.000.001+", rate: "%1,59" },
+  { range: "₺0 – ₺1.000.000", rate: "%2,19" },
+  { range: "₺1.000.001 – ₺5.000.000", rate: "%1,79" },
+  { range: "₺5.000.001 – ₺10.000.000", rate: "%1,59" },
+  { range: "₺10.000.001 – ₺20.000.000", rate: "%1,39" },
+  { range: "₺20.000.001+", rate: "%1,19" },
 ];
 
 export const marketingSuccessFeeSummaryLabel = "Kademeli Başarı Payı";
 
+/** En yüksek ve en düşük Başarı Payı oranı (SEO / SSS metinleri). */
+export const marketingSuccessFeeRateRangeLabel = "%2,19 – %1,19";
+
 /** SSS — fiyatlandırma, taşıma, ödeme (anasayfa dışı sayfalar). */
 export const marketingPlatformPricingFaqAnswer =
-  `Aylık ${marketingPlatformMonthlyFee} platform ücreti. Aylık abonelik cirosu 1.000.000 ₺'ye kadar yalnızca sabit ücret ödenir; bu eşiğin üzerinde RELY abonelik cirosuna %2,29 ile %1,59 arasında kademeli Başarı Payı uygulanır. Tek seferlik siparişlerden pay alınmaz.`;
+  `Aylık ${marketingPlatformMonthlyFee} sabit platform ücreti ve yalnızca RELY abonelik cirosuna uygulanan kademeli Başarı Payı (${marketingSuccessFeeRateRangeLabel}). Abonelik cironuz büyüdükçe oran düşer. Tek seferlik siparişlerden pay alınmaz.`;
 
 export const marketingSubscriberMigrationFaqAnswer =
   "Evet. Uygun sistemlerden mevcut abonelik verilerini ve müşteri kayıtlarını taşımanız için destek sağlıyoruz.";

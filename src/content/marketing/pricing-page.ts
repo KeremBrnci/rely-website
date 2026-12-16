@@ -14,14 +14,13 @@ import { routes } from "@/config/routes";
 import {
   marketingCardStorageFaqAnswer,
   marketingEnterprisePricingContactLabel,
+  marketingPlatformMonthlyFee,
+  marketingPlatformMonthlyFeePerMonthLabel,
   marketingSetupReadyPhrase,
   marketingSuccessFeeOnlySubscriptionRevenue,
   marketingSuccessFeeSummaryLabel,
   marketingSuccessFeeTiers,
 } from "@/config/marketing/copy";
-
-/** Geçici: platform ücreti tutarı sayfada gizli; demo sonrası paylaşılır. */
-const platformFeeDisplayLabel = "Demo sonrası";
 
 export type PricingValueItem = {
   id: string;
@@ -39,7 +38,7 @@ function cmpRow(
 }
 
 const serviceDifferenceRows: PricingComparisonRow[] = [
-  cmpRow("svc-0", "Platform ücreti", platformFeeDisplayLabel, marketingEnterprisePricingContactLabel),
+  cmpRow("svc-0", "Platform ücreti", marketingPlatformMonthlyFeePerMonthLabel, marketingEnterprisePricingContactLabel),
   cmpRow("svc-1", "Başarı Payı", marketingSuccessFeeSummaryLabel, "Hacme göre özel oran"),
   cmpRow("svc-2", "Canlıya geçiş", "Rehberli kurulum", "Dedicated onboarding"),
   cmpRow("svc-3", "Hesap sahipliği", "Standart destek", "Technical Account Manager"),
@@ -149,9 +148,8 @@ const pricingFaqItems: PricingFaqItem[] = [
   },
   {
     id: "pf-1b",
-    question: "Aylık abonelik cirom 1 milyon ₺'nin altındaysa ne öderim?",
-    answer:
-      "Yalnızca sabit ücret ödersiniz; Başarı Payı uygulanmaz. Aylık abonelik cironuz 1.000.000 ₺'yi aştığında, ilgili dilimin oranı (%2,29'dan başlayarak) devreye girer.",
+    question: "Platform ücreti cirodan bağımsız mı?",
+    answer: `Evet. Platform ücreti tüm hacimlerde aylık ${marketingPlatformMonthlyFee}'dir. Değişen yalnızca Başarı Payı oranıdır: aylık abonelik cironuz büyüdükçe oran %2,19'dan %1,19'a kadar düşer.`,
   },
   {
     id: "pf-2",
@@ -188,6 +186,12 @@ const pricingFaqItems: PricingFaqItem[] = [
       "Ürün yetenekleri aynıdır. Enterprise’da fark hizmet seviyesindedir: dedicated onboarding, Technical Account Manager, SLA, öncelikli destek, ekibe özel eğitim, migration desteği ve custom geliştirme önceliği. Fiyatlandırma özel teklifle belirlenir.",
   },
   {
+    id: "pf-mobile",
+    question: "Mobil uygulama desteği var mı?",
+    answer:
+      "Evet, ayrı bir hizmet olarak. RELY’nin native mobil uygulama hizmetiyle abonelik süreçlerinizi markanıza özel bir uygulama olarak App Store ve Google Play’de yayınlayabilirsiniz. Mobil uygulama platform ücretine dahil değildir; kapsam ve ücret görüşmede netleşir.",
+  },
+  {
     id: "pf-8",
     question: "Canlıya geçiş ne kadar sürer?",
     answer: `Hazırlık düzeyine göre değişir. Hızlı başlangıçta birçok mağaza ${marketingSetupReadyPhrase} hale gelir. Mevcut abone taşıma veya özel entegrasyon varsa süre birlikte planlanır.`,
@@ -197,7 +201,7 @@ const pricingFaqItems: PricingFaqItem[] = [
 export const pricingPageMeta = {
   title: "Fiyatlandırma",
   description:
-    "RELY Subs abonelik altyapısı: platform ücreti ve yalnızca abonelik cirosuna uygulanan kademeli Başarı Payı. Tek seferlik siparişlerden pay alınmaz. Güncel tutarlar demo görüşmesinde paylaşılır.",
+    "RELY Subs abonelik altyapısı: platform ücreti ve yalnızca abonelik cirosuna uygulanan kademeli Başarı Payı. Tek seferlik siparişlerden pay alınmaz. Native mobil uygulama ayrı hizmet olarak sunulur.",
 } as const;
 
 export const pricingPageContent = {
@@ -224,11 +228,12 @@ export const pricingPageContent = {
       name: "RELY Platform",
       tagline:
         "Orta ve büyük ölçekli e-ticaret ekipleri için abonelik operasyonunun tamamı.",
-      priceNote: platformFeeDisplayLabel,
-      pricePeriod: "",
+      priceNote: marketingPlatformMonthlyFee,
+      pricePeriod: "/ ay",
       priceSubnote: `+ ${marketingSuccessFeeSummaryLabel}`,
+      priceSubnoteHref: "#success-fee",
       priceDetail:
-        "Platform ücreti altyapıyı ve sürekli ürün bakımını kapsar; tutar demo görüşmesinde netleşir. Başarı Payı yalnızca RELY abonelik cirosuna uygulanır.",
+        "Platform ücreti altyapıyı ve sürekli ürün bakımını kapsar. Başarı Payı yalnızca RELY abonelik cirosuna uygulanır. Native mobil uygulama ayrı hizmet olarak sunulur.",
       featured: true,
       badge: "Tek ürün",
       cta: { label: "Abonelik modelinizi planlayalım", href: routes.contactForm },
@@ -306,7 +311,7 @@ export const pricingPageContent = {
         {
           id: "tier",
           title: "İlgili dilim",
-          body: "Bu hacim ₺1.000.001 – ₺5.000.000 dilimine düşer; Başarı Payı %2,29 olarak uygulanır.",
+          body: "Bu hacim ₺1.000.001 – ₺5.000.000 dilimine düşer; Başarı Payı %1,79 olarak uygulanır.",
         },
         {
           id: "excluded",

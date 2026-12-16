@@ -73,7 +73,16 @@ export function PricingPlanCards() {
                   ) : null}
                 </div>
                 <p className="mt-3 text-pretty text-[13px] leading-[1.55] text-[color:var(--marketing-body-muted)] md:text-[13.5px]">
-                  {plan.priceSubnote}
+                  {"priceSubnoteHref" in plan ? (
+                    <a
+                      href={plan.priceSubnoteHref}
+                      className="font-medium text-[color:var(--marketing-primary)] underline decoration-[color:color-mix(in_oklab,var(--marketing-primary)_35%,transparent)] underline-offset-4 transition-colors hover:decoration-[color:var(--marketing-primary)]"
+                    >
+                      {plan.priceSubnote}
+                    </a>
+                  ) : (
+                    plan.priceSubnote
+                  )}
                 </p>
                 <p className="mt-2 text-pretty text-[13px] leading-[1.55] text-[color:var(--marketing-body-readable)]">
                   {plan.priceDetail}

@@ -15,7 +15,8 @@ export type FeatureMenuIcon =
   | "automation"
   | "integrations"
   | "portal"
-  | "scale";
+  | "scale"
+  | "mobile";
 
 export type FeatureMenuItem = {
   title: string;
@@ -98,6 +99,12 @@ export const featuresMenu: FeatureMenuGroup[] = [
         href: routes.features.management,
         icon: "scale",
       },
+      {
+        title: "Mobil Uygulama",
+        description: "Markanıza özel native abonelik uygulaması.",
+        href: routes.features.mobileApp,
+        icon: "mobile",
+      },
     ],
   },
 ];
@@ -109,4 +116,5 @@ export const featuresMenuFooterItems: Pick<FeatureMenuItem, "title" | "href">[] 
   { title: "Ödeme Kurtarma", href: routes.features.recovery },
   { title: "Abonelik Koruma", href: routes.features.pause },
   { title: "İlk Sipariş Teklifleri", href: routes.features.vouchers },
+  { title: "Mobil Uygulama", href: routes.features.mobileApp },
 ];

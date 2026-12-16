@@ -53,6 +53,7 @@ export const routes = {
     pause: "/ozellikler/duraklatma-iptal",
     billing: "/ozellikler/otomatik-tahsilat",
     integrations: "/ozellikler/entegrasyonlar",
+    mobileApp: "/ozellikler/mobil-uygulama",
   },
   /** SEO kanonik — mevcut relysubs.com sayfası ile aynı path. */
   ecommerceSubscription: "/e-ticaret-abonelik-sistemi",

@@ -7,6 +7,7 @@ import { companyLegal } from "@/config/company";
 import {
   marketingPaymentIntegrationsPhrase,
   marketingPlatformMonthlyFee,
+  marketingSuccessFeeRateRangeLabel,
 } from "@/config/marketing/copy";
 import { routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
@@ -69,7 +70,7 @@ export const geoFaqTr = [
   },
   {
     question: "Fiyatlandırma nasıl?",
-    answer: `Aylık ${marketingPlatformMonthlyFee} platform ücreti ve yalnızca RELY abonelik cirosu üzerinden kademeli Başarı Payı: aylık abonelik cirosu 1.000.000 ₺'ye kadar sabit ücret (Başarı Payı yok), üzerinde %2,29 – %1,59. Tek seferlik siparişlerden pay alınmaz. Enterprise için özel teklif.`,
+    answer: `Aylık ${marketingPlatformMonthlyFee} platform ücreti ve yalnızca RELY abonelik cirosu üzerinden kademeli Başarı Payı (aylık hacme göre ${marketingSuccessFeeRateRangeLabel}). Tek seferlik siparişlerden pay alınmaz. Enterprise için özel teklif.`,
   },
 ] as const;
 
