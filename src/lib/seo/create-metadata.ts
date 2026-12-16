@@ -12,7 +12,7 @@ import {
 import { buildSeoTitle, normalizeTitleSegment } from "@/lib/seo/title";
 
 export type PageSeoInput = {
-  /** `… | RELY Subs` içindeki sayfa segmenti veya ham başlık (normalize edilir). */
+  /** `… | Rely Subs` içindeki sayfa segmenti veya ham başlık (normalize edilir). */
   title: string;
   description: string;
   /** Kanonik path, örn. `/urun` */

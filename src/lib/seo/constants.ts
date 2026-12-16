@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-/** Marka ve varsayılan SEO sabitleri */
-export const SEO_BRAND = "RELY Subs" as const;
+/** Marka ve varsayılan SEO sabitleri — title: `Sayfa | Rely Subs` */
+export const SEO_BRAND = "Rely Subs" as const;
 
 /** Arama ve schema için birincil ifadeler — title/description’da doğal kullanım. */
 export const SEO_KEYWORD_PHRASES = {
