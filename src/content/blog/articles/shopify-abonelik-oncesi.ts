@@ -80,11 +80,11 @@ export const articleBody = {
     },
     {
       type: "h2",
-      text: "Gerçek senaryo",
+      text: "Örnek senaryo (varsayımsal)",
     },
     {
       type: "p",
-      text: "Shopify Plus kahve markası: Abonelik eklentisi + manuel ödeme üç ayda 420 abone sonra operasyon çöktü. RELY Subs + Craftgate token + storefront sonrası recovery rate %36, destek talebi %31 azaldı, MRR bridge netleşti.",
+      text: "Örnek senaryo (varsayımsal): Shopify mağazasında abonelik eklentisi + manuel ödeme ile büyüyen bir kahve markasında operasyon yükünün hızla arttığını düşünelim. Headless abonelik katmanı, token’lı tahsilat ve abonelik sitesi ile recovery, destek yükü ve MRR görünürlüğü birlikte iyileştirilebilir; rakamlar markaya ve operasyona göre değişir.",
     },
     {
       type: "h2",

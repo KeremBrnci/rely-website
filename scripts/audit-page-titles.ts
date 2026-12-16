@@ -12,6 +12,7 @@ import { privacyPage, termsPage } from "../src/content/marketing/legal-pages";
 import { pricingPageMeta } from "../src/content/marketing/pricing-page";
 import { productPageMeta } from "../src/content/marketing/product-page";
 import { referencesPageMeta } from "../src/content/marketing/references-page";
+import { shopifySubscriptionMeta } from "../src/content/marketing/shopify-subscription";
 import { solutionsContent, solutionsOrder } from "../src/content/marketing/solutions";
 import {
   getSubscriptionVerticalBySlug,
@@ -36,6 +37,7 @@ add("/iletisim", contactPageMeta.title);
 add("/referanslar", referencesPageMeta.title);
 add("/blog", "Blog");
 add("/e-ticaret-abonelik-sistemi", ecommerceSubscriptionMeta.title);
+add("/shopify-abonelik-sistemi", shopifySubscriptionMeta.title);
 add("/gizlilik", privacyPage.meta.title);
 add("/sartlar", termsPage.meta.title);
 

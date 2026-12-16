@@ -173,6 +173,87 @@ function EditorialSection({
   );
 }
 
+function ComparisonSection() {
+  const { comparison } = ecommerceSubscriptionPage;
+  return (
+    <MarketingSection
+      id="comparison"
+      spacing="lg"
+      background="default"
+      className={cn(sectionShell, "bg-[color:var(--marketing-background)]")}
+    >
+      <div className="mx-auto max-w-[64rem]">
+        <div className="mx-auto max-w-[44rem] text-center">
+          <InfrastructureEyebrow>{comparison.eyebrow}</InfrastructureEyebrow>
+          <h2
+            className={cn(
+              textRoleClassName["heading-xl"],
+              "mt-4 text-balance text-[clamp(1.375rem,2vw,1.875rem)] leading-[1.2]",
+            )}
+          >
+            {comparison.title}
+          </h2>
+          <p className="mt-4 text-pretty text-[15px] leading-[1.7] text-[color:var(--marketing-body-readable)]">
+            {comparison.description}
+          </p>
+        </div>
+        <div className="mt-10 overflow-x-auto rounded-shell border border-[color:var(--marketing-border-subtle)]">
+          <table className="w-full min-w-[44rem] border-collapse text-left">
+            <thead>
+              <tr className="bg-[color:color-mix(in_oklab,var(--marketing-soft-blue)_26%,var(--marketing-background))]">
+                <th scope="col" className="w-[18%] px-4 py-3.5 font-sans text-[13px] font-semibold text-[color:var(--marketing-foreground-strong)]">
+                  <span className="sr-only">Kriter</span>
+                </th>
+                {comparison.columns.map((column) => (
+                  <th
+                    key={column.id}
+                    scope="col"
+                    className={cn(
+                      "px-4 py-3.5 font-sans text-[13px] font-semibold text-[color:var(--marketing-foreground-strong)]",
+                      column.id === "platform" && "text-[color:var(--marketing-primary)]",
+                    )}
+                  >
+                    {column.label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.rows.map((row) => (
+                <tr key={row.id} className="border-t border-[color:var(--marketing-border-subtle)] align-top">
+                  <th scope="row" className="px-4 py-4 font-sans text-[13px] font-semibold text-[color:var(--marketing-foreground-strong)]">
+                    {row.criterion}
+                  </th>
+                  {comparison.columns.map((column) => (
+                    <td
+                      key={column.id}
+                      className="px-4 py-4 text-pretty font-sans text-[13px] leading-[1.6] text-[color:var(--marketing-body-readable)]"
+                    >
+                      {row.values[column.id]}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-center font-sans text-[12px] leading-snug text-[color:var(--marketing-body-muted)]">
+          {comparison.note}
+        </p>
+        <p className="mt-5 text-center">
+          <Link
+            href={comparison.link.href}
+            className="group inline-flex items-center gap-1.5 font-sans text-[14px] font-medium text-[color:var(--marketing-primary)] transition-colors hover:text-[color:var(--marketing-primary-hover)]"
+          >
+            {comparison.link.label}
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </Link>
+        </p>
+      </div>
+    </MarketingSection>
+  );
+}
+
 export function EcommerceSubscriptionPage() {
   const { hero, sections, sectors, faq, closingCta, seoProse, breadcrumb } =
     ecommerceSubscriptionPage;
@@ -228,6 +309,8 @@ export function EcommerceSubscriptionPage() {
       <EditorialSection section={sections[0]} />
       <EditorialSection section={sections[1]} variant="muted" />
       <EditorialSection section={sections[2]} />
+
+      <ComparisonSection />
 
       <InlineCtaBand />
 

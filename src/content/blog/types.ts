@@ -9,6 +9,7 @@ export type BlogPostSection =
   | { type: "h3"; text: string }
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
+  | { type: "table"; caption: string; headers: string[]; rows: string[][] }
   | { type: "links"; title: string; items: BlogLinkItem[] };
 
 export type BlogPost = {

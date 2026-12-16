@@ -7,7 +7,8 @@ import { routes } from "@/config/routes";
 import {
   marketingCardStorageFaqAnswer,
   marketingPaymentProvidersFaqAnswer,
-  marketingSetupReadyPhrase,
+  marketingEcommercePlatformIntegrationsPhrase,
+  marketingSetupDurationPhrase,
 } from "@/config/marketing/copy";
 import type { HomeFeatureIcon } from "@/content/marketing/home";
 import type { PricingFaqItem } from "@/components/marketing/pricing/pricing-page-faq";
@@ -16,7 +17,7 @@ import { SEO_PAGE_TITLE_SEGMENTS } from "@/lib/seo/constants";
 export const productPageMeta = {
   title: SEO_PAGE_TITLE_SEGMENTS.product,
   description:
-    "Abonelik e-ticaret altyapısı: planlar, otomatik tahsilat, başarısız ödeme kurtarma ve müşteri portalı. Shopify, İkas ve mevcut mağazanızla uyumlu tekrarlayan gelir platformu.",
+    "E-ticaret markaları için abonelik yazılımı: plan yönetimi, tekrarlayan tahsilat, ödeme kurtarma, müşteri portalı ve abonelik sitesi tek platformda.",
 } as const;
 
 export type ProductPillar = {
@@ -37,11 +38,11 @@ export type ProductModule = {
 
 export const productPage = {
   hero: {
-    eyebrow: "E-ticaret abonelik altyapısı",
-    title: "Tekrarlayan gelir oluşturmanın en kolay yolu",
-    titleEmphasis: "en kolay yolu",
+    eyebrow: "Abonelik yazılımı",
+    title: "E-ticaret markaları için abonelik platformu",
+    titleEmphasis: "abonelik platformu",
     subtitle:
-      "RELY; Shopify, İkas ve diğer e-ticaret altyapılarına bağlanarak abonelik satışlarını, otomatik tahsilatları ve müşteri yönetimini tek platformda toplar.",
+      "RELY; Shopify ve İkas ile hazır, diğer e-ticaret altyapılarıyla API üzerinden entegre olarak abonelik satışlarını, otomatik tahsilatları ve müşteri yönetimini tek platformda toplar.",
     primaryCta: { label: "Demo Talep Et", href: routes.contact },
     secondaryCta: { label: "Ürünü İncele", href: "#platform" },
     highlights: [
@@ -114,7 +115,7 @@ export const productPage = {
         id: "module-plans",
         icon: "workflow",
         eyebrow: "Planlar",
-        title: "Abonelik tekliflerinizi dakikalar içinde oluşturun",
+        title: "Abonelik tekliflerinizi esnek planlarla oluşturun",
         description:
           "Tek seferlik satışları tekrar eden gelire dönüştürün. Farklı teslimat sıklıkları, indirimler ve abonelik modelleriyle müşterilerinize esnek seçenekler sunun.",
         points: [
@@ -183,9 +184,9 @@ export const productPage = {
         description:
           "RELY mevcut mağazanıza bağlanır ve mevcut operasyonunuzu değiştirmeden abonelik katmanını ekler.",
         points: [
-          "Shopify, İkas ve diğer altyapılarla uyumlu",
+          `${marketingEcommercePlatformIntegrationsPhrase} ile hazır entegrasyon; diğer altyapılar için API ile özel entegrasyon`,
           "Mevcut ürün ve sipariş yapısıyla çalışır",
-          "Hızlı kurulum ve canlıya geçiş",
+          "Kurulum ve canlıya geçişte ekip desteği",
         ],
       },
     ] satisfies ProductModule[],
@@ -204,7 +205,6 @@ export const productPage = {
         items: [
           { name: "Shopify", note: "Örnek: API anahtarı ve bildirim bağlantısı" },
           { name: "İkas", note: "Örnek: API anahtarı" },
-          { name: "Ticimax", note: "Örnek: mağaza bağlantısı" },
           { name: "Diğer altyapılar", note: "API ile özel entegrasyon" },
         ],
       },
@@ -217,7 +217,7 @@ export const productPage = {
           { name: "İyzico", note: "Kart saklama + tekrarlayan tahsilat" },
           {
             name: "Diğer sanal POS'lar",
-            note: "Kart saklama destekleyen tüm ödeme kuruluşları",
+            note: "Kart saklama destekleyen diğer ödeme kuruluşları",
           },
         ],
       },
@@ -245,7 +245,7 @@ export const productPage = {
         id: "product-faq-setup",
         question: "Kurulum ne kadar sürer?",
         answer:
-          `Hızlı Başlangıç akışıyla çoğu mağaza ${marketingSetupReadyPhrase} olur: mağazayı bağlar, planları tanımlar ve tahsilatı kurarsınız.`,
+          `${marketingSetupDurationPhrase} Kurulum adımları: mağazayı bağlar, ürünleri içe aktarır, planları tanımlar ve tahsilatı kurarsınız.`,
       },
       {
         id: "product-faq-mixed-sale",
@@ -257,7 +257,7 @@ export const productPage = {
         id: "product-faq-portal",
         question: "Müşteriler aboneliklerini kendileri yönetebilir mi?",
         answer:
-          "Evet. Müşteri portalından teslimat tarihini değiştirebilir, ürün ekleyebilir, adres güncelleyebilir; aboneliğini duraklatabilir veya iptal edebilir.",
+          "Evet. Müşteri portalından teslimat tarihini ve adresini güncelleyebilir, aboneliğini duraklatabilir veya iptal edebilir.",
       },
       {
         id: "product-faq-payments",

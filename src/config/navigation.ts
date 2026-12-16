@@ -22,10 +22,10 @@ export type FooterLinkColumn = {
 
 export const mainNavigation: NavItem[] = [
   { title: "Ürün", href: routes.product },
-  { title: "Özellikler", href: routes.features.plans, megaMenu: "features" },
+  { title: "Özellikler", href: routes.featuresHub, megaMenu: "features" },
   { title: "Fiyatlandırma", href: routes.pricingTr },
   { title: "Referanslar", href: routes.references },
-  { title: "Sektörler", href: routes.subscriptions.coffee, megaMenu: "sectors" },
+  { title: "Sektörler", href: routes.sectorsHub, megaMenu: "sectors" },
   { title: "İletişim", href: routes.contact },
 ];
 
@@ -35,6 +35,7 @@ export const footerColumns: FooterLinkColumn[] = [
     items: [
       { title: "Platform", href: routes.product },
       { title: "Fiyatlandırma", href: routes.pricingTr },
+      { title: "Tüm özellikler", href: routes.featuresHub },
       { title: "Entegrasyonlar", href: routes.features.integrations },
       { title: "Otomatik Tahsilat", href: routes.features.billing },
       { title: "Abonelik Planları", href: routes.features.plans },
@@ -42,10 +43,13 @@ export const footerColumns: FooterLinkColumn[] = [
   },
   {
     label: "Sektörler",
-    items: footerSectorItems.map((item) => ({
-      title: item.title,
-      href: item.href,
-    })),
+    items: [
+      { title: "Tüm sektörler", href: routes.sectorsHub },
+      ...footerSectorItems.map((item) => ({
+        title: item.title,
+        href: item.href,
+      })),
+    ],
   },
   {
     label: "Özellikler",
@@ -57,6 +61,10 @@ export const footerColumns: FooterLinkColumn[] = [
       { title: "Blog", href: routes.blog },
       { title: "Ürün rehberi", href: siteConfig.links.helpCenter },
       { title: "E-ticaret abonelik", href: routes.ecommerceSubscription },
+      { title: "Shopify abonelik", href: routes.shopifySubscription },
+      { title: "Abone kazanın", href: routes.solutions.acquire },
+      { title: "Aboneyi elde tutun", href: routes.solutions.retention },
+      { title: "Hakkımızda", href: routes.about },
       { title: "Referanslar", href: routes.references },
       { title: "İletişim", href: routes.contact },
     ],

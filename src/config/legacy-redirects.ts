@@ -95,19 +95,19 @@ const keywordSeoRedirects: LegacyRedirectEntry[] = [
   },
   {
     source: "/e-ticaret-abonelik-altyapisi",
-    destination: routes.product,
+    destination: routes.home,
   },
   {
     source: "/abonelik-e-ticaret-altyapisi",
-    destination: routes.product,
+    destination: routes.home,
   },
   {
     source: "/abonelik-altyapisi",
-    destination: routes.product,
+    destination: routes.home,
   },
   {
     source: "/e-ticaret-abonelik-yazilimi",
-    destination: routes.ecommerceSubscription,
+    destination: routes.product,
   },
 ];
 
@@ -115,11 +115,7 @@ const keywordSeoRedirects: LegacyRedirectEntry[] = [
 const legacyPageRedirects: LegacyRedirectEntry[] = [
   {
     source: "/abonelik-sistemi",
-    destination: routes.product,
-  },
-  {
-    source: "/hakkimizda",
-    destination: routes.product,
+    destination: routes.ecommerceSubscription,
   },
   {
     source: "/cozumler",
@@ -175,7 +171,7 @@ const legacyPageRedirects: LegacyRedirectEntry[] = [
   },
   {
     source: "/shopify-abonelik",
-    destination: "/blog/shopify-abonelik-oncesi",
+    destination: routes.shopifySubscription,
   },
   {
     source: "/pricing",

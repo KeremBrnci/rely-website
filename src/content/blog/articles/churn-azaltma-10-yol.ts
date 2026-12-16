@@ -24,7 +24,7 @@ export const articleBody = {
     },
     {
       type: "p",
-      text: "Ayrı dashboard, ayrı müdahale. Ödeme kaynaklı churn’de dunning; istekli iptalde değer ve kurtarma teklifi. Türkiye supplement markasında bu ayrım involuntary müdahaleyi netleştirdi, recovery %34’ten %41’e çıktı.",
+      text: "Ayrı dashboard, ayrı müdahale. Ödeme kaynaklı churn’de dunning; istekli iptalde değer ve kurtarma teklifi. Örnek senaryo (varsayımsal): bu ayrım involuntary müdahaleyi netleştirir ve recovery oranını yükseltebilir; sonuç markaya ve ödeme altyapısına göre değişir.",
     },
     {
       type: "h3",

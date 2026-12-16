@@ -18,7 +18,7 @@ function buildSummaryPrompt(): string {
   );
 }
 
-export type FooterAiProviderId = "chatgpt" | "claude" | "perplexity" | "grok";
+export type FooterAiProviderId = "chatgpt" | "claude" | "gemini" | "perplexity";
 
 export type FooterAiProvider = {
   id: FooterAiProviderId;
@@ -28,7 +28,8 @@ export type FooterAiProvider = {
 };
 
 export const footerAiSummary = {
-  eyebrow: "RELY hakkında yapay zeka özeti alın",
+  title: "Yapay zekâ ile RELY Subs'ı keşfedin",
+  description: "RELY Subs hakkında yapay zekâ asistanlarından bilgi alın.",
   llmsIndexUrl: new URL(LLMS_INDEX_PATH, siteConfig.url).href,
   llmsFullUrl: new URL(LLMS_FULL_PATH, siteConfig.url).href,
   providers: ((): FooterAiProvider[] => {
@@ -48,16 +49,16 @@ export const footerAiSummary = {
         href: `https://claude.ai/new?q=${q}`,
       },
       {
+        id: "gemini",
+        label: "Gemini",
+        title: "Gemini ile Rely özetle",
+        href: `https://gemini.google.com/app?q=${q}`,
+      },
+      {
         id: "perplexity",
         label: "Perplexity",
         title: "Perplexity ile Rely özetle",
         href: `https://www.perplexity.ai/?q=${q}`,
-      },
-      {
-        id: "grok",
-        label: "Grok",
-        title: "Grok ile Rely özetle",
-        href: `https://grok.com/?q=${q}`,
       },
     ];
   })(),

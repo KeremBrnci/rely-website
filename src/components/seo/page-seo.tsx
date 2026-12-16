@@ -4,7 +4,7 @@ import {
   ContactPageJsonLd,
   FaqPageJsonLd,
   type FaqSchemaItem,
-  ProductJsonLd,
+  SoftwareApplicationJsonLd,
   WebPageJsonLd,
   WebSiteJsonLd,
   buildSeoTitle,
@@ -37,12 +37,12 @@ export function PageSeo({
   return (
     <>
       <WebPageJsonLd pathname={pathname} title={title} description={description} />
-      {variant === "product" ? <ProductJsonLd /> : null}
+      {variant === "product" ? <SoftwareApplicationJsonLd /> : null}
       {variant === "contact" ? <ContactPageJsonLd /> : null}
       {variant === "article" && publishedAt ? (
         <ArticleJsonLd
           pathname={pathname}
-          title={title}
+          title={segment}
           description={description}
           publishedAt={publishedAt}
         />
@@ -56,5 +56,10 @@ export function PageSeo({
 }
 
 export function HomePageSeo() {
-  return <WebSiteJsonLd />;
+  return (
+    <>
+      <WebSiteJsonLd />
+      <SoftwareApplicationJsonLd />
+    </>
+  );
 }

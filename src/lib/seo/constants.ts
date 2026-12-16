@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 /** Marka ve varsayılan SEO sabitleri */
-export const SEO_BRAND = "Rely Subs" as const;
+export const SEO_BRAND = "RELY Subs" as const;
 
 /** Arama ve schema için birincil ifadeler — title/description’da doğal kullanım. */
 export const SEO_KEYWORD_PHRASES = {
@@ -13,7 +13,7 @@ export const SEO_KEYWORD_PHRASES = {
 /** Kanonik `<title>` segmentleri — sayfa başına benzersiz olmalı. */
 export const SEO_PAGE_TITLE_SEGMENTS = {
   home: "E-ticaret Abonelik Altyapısı",
-  product: "Abonelik Platformu",
+  product: "Abonelik Platformu ve Abonelik Yazılımı",
 } as const;
 
 export const SEO_DEFAULT_DESCRIPTION =
@@ -23,8 +23,10 @@ export const SEO_LOCALE = "tr_TR" as const;
 
 export const SEO_SITE_NAME = SEO_BRAND;
 
+type SeoRobots = NonNullable<Metadata["robots"]>;
+
 /** Kanonik pazarlama sayfaları — `<meta name="robots" content="index, follow">`. */
-export const SEO_ROBOTS_INDEX_FOLLOW: NonNullable<Metadata["robots"]> = {
+export const SEO_ROBOTS_INDEX_FOLLOW: SeoRobots = {
   index: true,
   follow: true,
   googleBot: {
@@ -37,11 +39,21 @@ export const SEO_ROBOTS_INDEX_FOLLOW: NonNullable<Metadata["robots"]> = {
 };
 
 /** Redirect, 404 veya giriş gibi indekslenmemesi gereken sayfalar. */
-export const SEO_ROBOTS_NOINDEX: NonNullable<Metadata["robots"]> = {
+export const SEO_ROBOTS_NOINDEX: SeoRobots = {
   index: false,
   follow: false,
   googleBot: {
     index: false,
     follow: false,
+  },
+};
+
+/** İnce / olgunlaşmamış içerik; iç linklerin takip edilmesi istenen sayfalar. */
+export const SEO_ROBOTS_NOINDEX_FOLLOW: SeoRobots = {
+  index: false,
+  follow: true,
+  googleBot: {
+    index: false,
+    follow: true,
   },
 };

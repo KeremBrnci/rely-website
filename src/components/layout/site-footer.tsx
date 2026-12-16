@@ -1,9 +1,9 @@
 import Link from "next/link";
 
+import { CookiePreferencesButton } from "@/components/analytics/cookie-preferences-button";
 import { footerLegalLinks, siteConfig } from "@/config";
 import { cn } from "@/lib/utils";
 
-import { BrandMark } from "@/components/brand/brand-mark";
 import { Container } from "./container";
 import { FooterAiSummaryBand } from "./footer-ai-summary-band";
 import { FooterSocialLinks } from "./footer-social-links";
@@ -58,12 +58,11 @@ export function SiteFooter({ className }: SiteFooterProps) {
           <SiteFooterColumns />
         </div>
 
-        <FooterAiSummaryBand className="mt-12 sm:mt-16 md:mt-20 lg:mt-24" />
-
+        <FooterAiSummaryBand className="mt-7 sm:mt-9 md:mt-10" />
         <div
           className={cn(
-            "mt-10 flex flex-col gap-4 border-t border-[color:var(--marketing-border-subtle)] pt-6 sm:mt-12 sm:gap-5 sm:pt-8",
-            "md:mt-14 md:flex-row md:items-center md:justify-between md:pt-9",
+            "mt-8 flex flex-col gap-4 border-t border-[color:var(--marketing-border-subtle)] pt-6 sm:mt-10 sm:gap-5 sm:pt-7",
+            "md:mt-12 md:flex-row md:items-center md:justify-between",
           )}
         >
           <p
@@ -72,7 +71,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
               "text-[color:var(--marketing-body-muted)]",
             )}
           >
-            <BrandMark size="xs" />© {year} {siteConfig.name}. Tüm hakları
+            © {year} {siteConfig.name}. Tüm hakları
             saklıdır.
           </p>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-8">
@@ -90,6 +89,15 @@ export function SiteFooter({ className }: SiteFooterProps) {
                 </Link>
               </li>
             ))}
+            <li>
+              <CookiePreferencesButton
+                className={cn(
+                  footerLinkClassName,
+                  "text-[13px] text-[color:var(--marketing-body-muted)] sm:text-[14px]",
+                  "hover:text-[color:var(--marketing-primary)]",
+                )}
+              />
+            </li>
           </ul>
         </div>
       </Container>

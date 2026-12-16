@@ -89,7 +89,7 @@ export const featuresMenu: FeatureMenuGroup[] = [
       },
       {
         title: "E-ticaret mağaza entegrasyonu",
-        description: "Shopify ve İkas ile mevcut mağazanıza dakikalar içinde bağlanın.",
+        description: "Shopify ve İkas ile hazır bağlantı; diğer altyapılar için API ile özel entegrasyon.",
         href: routes.features.integrations,
         icon: "integrations",
       },

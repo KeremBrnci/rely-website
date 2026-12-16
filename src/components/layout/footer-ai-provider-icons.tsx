@@ -1,6 +1,4 @@
 import type { FooterAiProviderId } from "@/config/marketing/footer-ai-summary";
-import { cn } from "@/lib/utils";
-
 type IconProps = {
   className?: string;
 };
@@ -21,45 +19,27 @@ export function IconClaude({ className }: IconProps) {
   );
 }
 
-/** Masked brand mark — inherits currentColor like SVG icons. */
-function BrandMaskIcon({
-  src,
-  className,
-}: {
-  src: string;
-  className?: string;
-}) {
+export function IconPerplexity({ className }: IconProps) {
   return (
-    <span
-      aria-hidden
-      className={cn("inline-block shrink-0 bg-current", className)}
-      style={{
-        maskImage: `url(${src})`,
-        WebkitMaskImage: `url(${src})`,
-        maskSize: "contain",
-        WebkitMaskSize: "contain",
-        maskRepeat: "no-repeat",
-        WebkitMaskRepeat: "no-repeat",
-        maskPosition: "center",
-        WebkitMaskPosition: "center",
-      }}
-    />
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z" />
+    </svg>
   );
 }
 
-export function IconPerplexity({ className }: IconProps) {
-  return <BrandMaskIcon src="/brand/ai/perplexity.png" className={className} />;
-}
-
-export function IconGrok({ className }: IconProps) {
-  return <BrandMaskIcon src="/brand/ai/grok.png" className={className} />;
+export function IconGemini({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M12 24A14.304 14.304 0 0 0 0 12 14.304 14.304 0 0 0 12 0a14.305 14.305 0 0 0 12 12 14.305 14.305 0 0 0-12 12" />
+    </svg>
+  );
 }
 
 const icons: Record<FooterAiProviderId, typeof IconChatGPT> = {
   chatgpt: IconChatGPT,
   claude: IconClaude,
+  gemini: IconGemini,
   perplexity: IconPerplexity,
-  grok: IconGrok,
 };
 
 export function FooterAiProviderIcon({

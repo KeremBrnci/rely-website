@@ -6,12 +6,13 @@ import {
   SEO_LOCALE,
   SEO_ROBOTS_INDEX_FOLLOW,
   SEO_ROBOTS_NOINDEX,
+  SEO_ROBOTS_NOINDEX_FOLLOW,
   SEO_SITE_NAME,
 } from "@/lib/seo/constants";
 import { buildSeoTitle, normalizeTitleSegment } from "@/lib/seo/title";
 
 export type PageSeoInput = {
-  /** `Rely Subs | …` içindeki sağ segment veya ham başlık (normalize edilir). */
+  /** `… | RELY Subs` içindeki sayfa segmenti veya ham başlık (normalize edilir). */
   title: string;
   description: string;
   /** Kanonik path, örn. `/urun` */
@@ -20,7 +21,10 @@ export type PageSeoInput = {
   ogType?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  /** true: noindex,nofollow — varsayılan kapalı. */
   noIndex?: boolean;
+  /** true: noindex,follow — referanslar gibi ince sayfalar. */
+  noIndexFollow?: boolean;
   /** Ham başlık kullan (normalize etme). */
   rawTitle?: boolean;
 };
@@ -69,7 +73,11 @@ export function createPageMetadata(input: PageSeoInput): Metadata {
       description,
       images: [ogImageUrl],
     },
-    robots: input.noIndex ? SEO_ROBOTS_NOINDEX : SEO_ROBOTS_INDEX_FOLLOW,
+    robots: input.noIndexFollow
+      ? SEO_ROBOTS_NOINDEX_FOLLOW
+      : input.noIndex
+        ? SEO_ROBOTS_NOINDEX
+        : SEO_ROBOTS_INDEX_FOLLOW,
   };
 }
 

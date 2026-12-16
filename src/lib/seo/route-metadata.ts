@@ -4,13 +4,19 @@ import { routes } from "@/config/routes";
 import { getBlogPostMeta } from "@/content/blog/post-meta";
 import type { FeatureKey } from "@/content/marketing/features";
 import { featuresContent } from "@/content/marketing/features";
+import { aboutPageMeta } from "@/content/marketing/about-page";
 import { contactPageMeta } from "@/content/marketing/contact-page";
 import { ecommerceSubscriptionMeta } from "@/content/marketing/ecommerce-subscription-system";
 import { homeMeta } from "@/content/marketing/home";
+import {
+  featuresHubMeta,
+  sectorsHubMeta,
+} from "@/content/marketing/hub-pages";
 import { privacyPage, termsPage } from "@/content/marketing/legal-pages";
 import { pricingPageMeta } from "@/content/marketing/pricing-page";
 import { productPageMeta } from "@/content/marketing/product-page";
 import { referencesPageMeta } from "@/content/marketing/references-page";
+import { shopifySubscriptionMeta } from "@/content/marketing/shopify-subscription";
 import type { SolutionKey } from "@/content/marketing/solutions";
 import { solutionsContent } from "@/content/marketing/solutions";
 import {
@@ -19,7 +25,7 @@ import {
 } from "@/content/marketing/subscription-verticals";
 import { createMetadataFromMeta, createPageMetadata } from "@/lib/seo/create-metadata";
 import { SEO_PAGE_TITLE_SEGMENTS } from "@/lib/seo/constants";
-import { buildSeoTitle } from "@/lib/seo/title";
+import { normalizeTitleSegment } from "@/lib/seo/title";
 
 export const homePageMetadata: Metadata = createPageMetadata({
   title: SEO_PAGE_TITLE_SEGMENTS.home,
@@ -46,7 +52,27 @@ export const contactPageMetadata: Metadata = createMetadataFromMeta(
 export const referencesPageMetadata: Metadata = createMetadataFromMeta(
   referencesPageMeta,
   routes.references,
-  { noIndex: true },
+  { noIndexFollow: true },
+);
+
+export const featuresHubPageMetadata: Metadata = createMetadataFromMeta(
+  featuresHubMeta,
+  routes.featuresHub,
+);
+
+export const sectorsHubPageMetadata: Metadata = createMetadataFromMeta(
+  sectorsHubMeta,
+  routes.sectorsHub,
+);
+
+export const aboutPageMetadata: Metadata = createMetadataFromMeta(
+  aboutPageMeta,
+  routes.about,
+);
+
+export const shopifySubscriptionPageMetadata: Metadata = createMetadataFromMeta(
+  shopifySubscriptionMeta,
+  routes.shopifySubscription,
 );
 
 export const blogListPageMetadata: Metadata = createMetadataFromMeta(
@@ -101,8 +127,9 @@ export function blogPostPageMetadata(slug: string): Metadata | null {
   });
 }
 
+/** Article JSON-LD headline — marka soneki olmadan. */
 export function blogPostSchemaTitle(slug: string): string | null {
   const post = getBlogPostMeta(slug);
   if (!post) return null;
-  return buildSeoTitle(post.title);
+  return normalizeTitleSegment(post.title);
 }

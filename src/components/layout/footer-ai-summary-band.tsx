@@ -1,7 +1,6 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
-import { BrandMark } from "@/components/brand/brand-mark";
-import { InfrastructureEyebrow } from "@/components/sections/headings/infrastructure-eyebrow";
 import { footerAiSummary } from "@/config/marketing/footer-ai-summary";
 import { cn } from "@/lib/utils";
 
@@ -15,32 +14,47 @@ export function FooterAiSummaryBand({ className }: FooterAiSummaryBandProps) {
   return (
     <div
       data-slot="footer-ai-summary"
-      className={cn("flex flex-col items-center text-center", className)}
+      className={cn(
+        "flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10",
+        className,
+      )}
     >
-      <BrandMark size="sm" className="mb-3 opacity-90" />
-      <InfrastructureEyebrow align="center">{footerAiSummary.eyebrow}</InfrastructureEyebrow>
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-2 md:mt-6">
-        {footerAiSummary.providers.map((provider) => (
-          <Link
-            key={provider.id}
-            href={provider.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={provider.title}
-            title={provider.title}
-            className={cn(
-              "inline-flex size-10 items-center justify-center rounded-shell",
-              "border border-[color:var(--marketing-border-subtle)] bg-[color:var(--marketing-surface-elevated)]",
-              "text-[color:var(--marketing-body-muted)]",
-              "transition-[border-color,color,box-shadow] duration-300 ease-out",
-              "hover:border-[color:color-mix(in_oklab,var(--marketing-primary)_28%,var(--marketing-border-subtle))]",
-              "hover:text-[color:var(--marketing-primary)] hover:shadow-elevation-surface",
-            )}
-          >
-            <FooterAiProviderIcon id={provider.id} className="size-4 shrink-0" />
-          </Link>
-        ))}
+      <div className="min-w-0 max-w-[22rem] lg:max-w-none lg:flex-1">
+        <p className="font-heading text-[1.0625rem] font-semibold leading-snug tracking-[-0.02em] text-[color:var(--marketing-foreground-strong)] sm:text-[1.125rem]">
+          {footerAiSummary.title}
+        </p>
+        <p className="mt-1.5 text-pretty text-[13px] leading-[1.55] text-[color:var(--marketing-body-muted)] sm:text-[14px]">
+          {footerAiSummary.description}
+        </p>
       </div>
+
+      <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center lg:shrink-0 lg:justify-end">
+        {footerAiSummary.providers.map((provider) => (
+          <li key={provider.id} className="min-w-0">
+            <Link
+              href={provider.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={provider.title}
+              className={cn(
+                "group inline-flex h-10 w-full items-center gap-2 rounded-[10px] px-3.5",
+                "border border-[color:var(--marketing-border-subtle)] bg-[color:var(--marketing-surface-elevated)]",
+                "text-[13px] font-medium text-[color:var(--marketing-foreground-strong)]",
+                "transition-[border-color,color,box-shadow] duration-300 ease-out",
+                "hover:border-[color:color-mix(in_oklab,var(--marketing-primary)_28%,var(--marketing-border-subtle))]",
+                "hover:text-[color:var(--marketing-primary)] hover:shadow-elevation-surface",
+              )}
+            >
+              <FooterAiProviderIcon id={provider.id} className="size-4 shrink-0" />
+              <span className="truncate">{provider.label}</span>
+              <ArrowUpRight
+                aria-hidden
+                className="ml-auto size-3.5 shrink-0 text-[color:var(--marketing-body-muted)] transition-colors group-hover:text-[color:var(--marketing-primary)] sm:ml-1"
+              />
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

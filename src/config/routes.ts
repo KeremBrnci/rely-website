@@ -41,6 +41,8 @@ export const routes = {
     reward: "/cozumler/odullendirme",
     efficiency: "/cozumler/operasyon-verimliligi",
   },
+  /** Özellik hub — `/ozellikler`. */
+  featuresHub: "/ozellikler",
   /** Özellik detay sayfaları (header "Özellikler" mega-menüsü). */
   features: {
     plans: "/ozellikler/abonelik-planlari",
@@ -55,8 +57,14 @@ export const routes = {
     integrations: "/ozellikler/entegrasyonlar",
     mobileApp: "/ozellikler/mobil-uygulama",
   },
+  /** Sektör hub — `/sektorler`. */
+  sectorsHub: "/sektorler",
   /** SEO kanonik — mevcut relysubs.com sayfası ile aynı path. */
   ecommerceSubscription: "/e-ticaret-abonelik-sistemi",
+  /** Shopify mağazaları için abonelik entegrasyonu (ticari sayfa). */
+  shopifySubscription: "/shopify-abonelik-sistemi",
+  /** Kurumsal kimlik. */
+  about: "/hakkimizda",
   privacy: "/gizlilik",
   terms: "/sartlar",
 } as const;

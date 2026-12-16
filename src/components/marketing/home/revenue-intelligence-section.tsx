@@ -17,7 +17,7 @@ const deltaToneClassName = {
 } as const;
 
 export function RevenueIntelligenceSection() {
-  const { intro, stats } = homeRevenueIntelligence;
+  const { intro, stats, sampleDataNote } = homeRevenueIntelligence;
 
   return (
     <MarketingSection id="intelligence" {...homeMarketingSectionShell.revenueIntelligence}>
@@ -64,6 +64,9 @@ export function RevenueIntelligenceSection() {
                 </div>
               ))}
             </dl>
+            <p className="mt-3 font-sans text-[0.75rem] leading-snug text-[color:var(--marketing-body-muted)]">
+              {sampleDataNote}
+            </p>
           </div>
 
           {/* Sağ: büyük, baskın ürün görseli — koyu zeminde öne çıkar */}

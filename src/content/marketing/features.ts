@@ -8,6 +8,7 @@
 import { routes } from "@/config/routes";
 import {
   marketingConnectPaymentStepPhrase,
+  marketingEcommerceIntegrationsSummary,
   marketingPaymentIntegrationsPhrase,
 } from "@/config/marketing/copy";
 import type { SolutionContent } from "@/content/marketing/solutions";
@@ -367,11 +368,11 @@ export const featuresContent: Record<FeatureKey, FeatureContent> = {
     meta: {
       title: "Abonelik Yönetimi — RELY Subs özellikleri",
       description:
-        "Aktif, duraklatılmış ve iptal edilmiş abonelikleri tek ekrandan yönetin; adres, plan ve ödeme geçmişini izleyin.",
+        "Abonelik yönetimi tek ekranda: aktif, duraklatılmış ve iptal edilmiş abonelikler, sonraki ödeme ve gönderim tarihleri, adres güncellemeleri ve abonelik olayları.",
     },
     hero: {
       eyebrow: "Özellik · Abonelik yönetimi",
-      title: "Tüm abonelikler tek operasyon ekranında",
+      title: "Abonelik yönetimi tek operasyon ekranında",
       titleEmphasis: "tek operasyon ekranında",
       subtitle:
         "Durum, sonraki ödeme ve gönderim tarihi, müşteri bilgisi ve olay geçmişi tek panelde; destek talebi azalır.",
@@ -691,14 +692,14 @@ export const featuresContent: Record<FeatureKey, FeatureContent> = {
   billing: {
     href: routes.features.billing,
     meta: {
-      title: "Otomatik Tahsilat — RELY Subs özellikleri",
+      title: "Otomatik Tahsilat ve Tekrarlayan Ödeme Sistemi — RELY Subs özellikleri",
       description:
-        "Yenileme tarihinde sistem tahsilatı dener ve başarılı ödemede siparişi otomatik oluşturur.",
+        "Tekrarlayan ödeme sistemi: yenileme tarihinde kayıtlı kart token'ı ile otomatik tahsilat, başarılı ödemede otomatik sipariş, başarısız ödemede yeniden deneme.",
     },
     hero: {
       eyebrow: "Özellik · Otomatik Tahsilat",
-      title: "Her döngüde otomatik tahsilat ve sipariş",
-      titleEmphasis: "otomatik tahsilat ve sipariş",
+      title: "Tekrarlayan ödeme sistemi ile her döngüde otomatik tahsilat",
+      titleEmphasis: "otomatik tahsilat",
       subtitle:
         "Yenileme tarihinde sistem kayıtlı karttan tahsilat dener; başarılı ödemede siparişi otomatik oluşturur ve takip eder.",
       primaryCta,
@@ -775,7 +776,7 @@ export const featuresContent: Record<FeatureKey, FeatureContent> = {
     meta: {
       title: "Entegrasyonlar — RELY Subs özellikleri",
       description:
-        `${marketingPaymentIntegrationsPhrase}. E-ticaret abonelik altyapınızı mevcut mağaza, ödeme ve mesajlaşma sistemleriyle sorunsuz bağlayın.`,
+        "Shopify ve İkas ile hazır entegrasyon, diğer altyapılar için API ile özel entegrasyon. Kart saklama destekleyen sanal POS'unuz, e-posta ve NetGSM SMS ile çalışır.",
     },
     hero: {
       eyebrow: "Özellik · Entegrasyonlar",
@@ -806,7 +807,7 @@ export const featuresContent: Record<FeatureKey, FeatureContent> = {
           id: "integrations-commerce",
           icon: "globe",
           title: "E-ticaret",
-          description: "Popüler e-ticaret platformları ve API ile mağaza bağlantısı.",
+          description: marketingEcommerceIntegrationsSummary,
         },
         {
           id: "integrations-payment",
@@ -834,7 +835,7 @@ export const featuresContent: Record<FeatureKey, FeatureContent> = {
           id: "integrations-step-1",
           step: "01",
           title: "E-ticaret platformunu bağlayın",
-          description: "Kullandığınız e-ticaret altyapısını tanımlayın.",
+          description: "Shopify veya İkas mağazanızı bağlayın; farklı bir altyapı kullanıyorsanız özel entegrasyon kapsamı birlikte belirlenir.",
         },
         {
           id: "integrations-step-2",

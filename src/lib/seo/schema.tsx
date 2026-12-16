@@ -1,9 +1,14 @@
 import { companyLegal, formatCompanyAddress } from "@/config/company";
-import { marketingPlatformMonthlyFee } from "@/config/marketing/copy";
+import {
+  marketingPlatformMonthlyFee,
+  marketingSuccessFeeRateRangeLabel,
+} from "@/config/marketing/copy";
 import { routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
-import { geoKnowsAbout } from "@/lib/seo/geo";
-import { SEO_BRAND, SEO_KEYWORD_PHRASES } from "@/lib/seo/constants";
+import { geoEntity, geoKnowsAbout } from "@/lib/seo/geo";
+import { SEO_BRAND } from "@/lib/seo/constants";
+import { getSiteUrlEntriesByGroup } from "@/lib/seo/site-index";
+import { normalizeTitleSegment } from "@/lib/seo/title";
 
 type JsonLdProps = {
   data: Record<string, unknown> | Record<string, unknown>[];
@@ -19,6 +24,7 @@ function JsonLd({ data }: JsonLdProps) {
 }
 
 const organizationId = `${siteConfig.url}#organization`;
+const softwareApplicationId = `${siteConfig.url}#software`;
 
 export function OrganizationJsonLd() {
   const { address } = companyLegal;
@@ -29,14 +35,9 @@ export function OrganizationJsonLd() {
         "@context": "https://schema.org",
         "@type": "Organization",
         "@id": organizationId,
-        name: companyLegal.legalName,
-        alternateName: [
-          SEO_BRAND,
-          companyLegal.brandName,
-          SEO_KEYWORD_PHRASES.primary,
-          SEO_KEYWORD_PHRASES.secondary,
-          "RELY Subs",
-        ],
+        name: geoEntity.primaryName,
+        legalName: companyLegal.legalName,
+        alternateName: [...geoEntity.alternateNames],
         url: siteConfig.url,
         logo: `${siteConfig.url}${siteConfig.logoSrc}`,
         email: companyLegal.contactEmail,
@@ -80,12 +81,7 @@ export function WebSiteJsonLd() {
         "@id": `${siteConfig.url}#website`,
         url: siteConfig.url,
         name: SEO_BRAND,
-        alternateName: [
-          SEO_KEYWORD_PHRASES.primary,
-          SEO_KEYWORD_PHRASES.secondary,
-          SEO_KEYWORD_PHRASES.tertiary,
-          "RELY Subs",
-        ],
+        alternateName: [geoEntity.primaryName],
         description: siteConfig.description,
         inLanguage: "tr-TR",
         publisher: { "@id": organizationId },
@@ -123,39 +119,45 @@ export function WebPageJsonLd({
   );
 }
 
-/** Ürün sayfası — review/rating uydurmadan Product + Offer (TRY platform ücreti). */
-export function ProductJsonLd() {
-  const url = `${siteConfig.url}${routes.product}`;
+/** Ürün varlığı — rating/review uydurmadan SoftwareApplication + aylık platform ücreti Offer'ı. */
+export function SoftwareApplicationJsonLd() {
   const priceAmount = marketingPlatformMonthlyFee.replace(/[^\d]/g, "");
+  const featureList = getSiteUrlEntriesByGroup("feature").map((entry) =>
+    normalizeTitleSegment(entry.title),
+  );
 
   return (
     <JsonLd
       data={{
         "@context": "https://schema.org",
-        "@type": "Product",
-        name: SEO_BRAND,
-        alternateName: [
-          SEO_KEYWORD_PHRASES.primary,
-          SEO_KEYWORD_PHRASES.secondary,
-          "Abonelik E-ticaret Platformu",
-        ],
-        category: "BusinessApplication",
-        url,
+        "@type": "SoftwareApplication",
+        "@id": softwareApplicationId,
+        name: geoEntity.primaryName,
+        alternateName: [...geoEntity.alternateNames],
+        applicationCategory: "BusinessApplication",
+        applicationSubCategory: geoEntity.category,
+        operatingSystem: "Web",
+        url: `${siteConfig.url}${routes.product}`,
         description: siteConfig.description,
-        brand: {
-          "@type": "Brand",
-          name: SEO_BRAND,
-        },
+        inLanguage: "tr-TR",
+        featureList,
         offers: {
           "@type": "Offer",
           url: `${siteConfig.url}${routes.pricingTr}`,
           priceCurrency: "TRY",
           price: priceAmount,
-          priceValidUntil: "2027-12-31",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: priceAmount,
+            priceCurrency: "TRY",
+            unitCode: "MON",
+            unitText: "ay",
+          },
           availability: "https://schema.org/InStock",
-          description: `${marketingPlatformMonthlyFee} / ay platform ücreti; yalnızca abonelik cirosuna kademeli Başarı Payı`,
+          description: `${marketingPlatformMonthlyFee} / ay platform ücreti; yalnızca abonelik cirosuna kademeli Başarı Payı (${marketingSuccessFeeRateRangeLabel})`,
         },
         provider: { "@id": organizationId },
+        publisher: { "@id": organizationId },
       }}
     />
   );
@@ -169,20 +171,24 @@ export function ArticleJsonLd({
   modifiedAt,
 }: {
   pathname: string;
+  /** Marka soneki olmadan makale başlığı. */
   title: string;
   description: string;
   publishedAt: string;
   modifiedAt?: string;
 }) {
   const url = `${siteConfig.url.replace(/\/$/, "")}${pathname}`;
+  const headline = normalizeTitleSegment(title);
+  const imageUrl = `${siteConfig.url.replace(/\/$/, "")}${siteConfig.ogImage}`;
 
   return (
     <JsonLd
       data={{
         "@context": "https://schema.org",
         "@type": "Article",
-        headline: title,
+        headline,
         description,
+        image: [imageUrl],
         datePublished: publishedAt,
         dateModified: modifiedAt ?? publishedAt,
         inLanguage: "tr-TR",

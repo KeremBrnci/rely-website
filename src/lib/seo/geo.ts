@@ -5,16 +5,18 @@
 
 import { companyLegal } from "@/config/company";
 import {
+  marketingEcommerceIntegrationsSummary,
   marketingPaymentIntegrationsPhrase,
   marketingPlatformMonthlyFee,
+  marketingSetupDurationPhrase,
   marketingSuccessFeeRateRangeLabel,
 } from "@/config/marketing/copy";
 import { routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
-import { SEO_KEYWORD_PHRASES } from "@/lib/seo/constants";
-import { toAbsoluteUrl } from "@/lib/seo/site-index";
+import { SEO_BRAND, SEO_KEYWORD_PHRASES } from "@/lib/seo/constants";
+import { SEO_CONTENT_LAST_MODIFIED, toAbsoluteUrl } from "@/lib/seo/site-index";
 
-export const GEO_LAST_UPDATED = "2026-06-02" as const;
+export const GEO_LAST_UPDATED = SEO_CONTENT_LAST_MODIFIED;
 
 export const geoPaths = {
   llmsIndex: "/llms.txt",
@@ -23,8 +25,8 @@ export const geoPaths = {
 } as const;
 
 export const geoEntity = {
-  primaryName: "RELY Subs",
-  alternateNames: ["Rely Subs", "RELY", SEO_KEYWORD_PHRASES.primary, SEO_KEYWORD_PHRASES.secondary],
+  primaryName: companyLegal.brandName,
+  alternateNames: [SEO_BRAND, "RELY"],
   legalName: companyLegal.legalName,
   category: "E-ticaret abonelik altyapısı (B2B SaaS)",
   market: "Türkiye",
@@ -38,11 +40,11 @@ export const geoEntity = {
 /** AI yanıtlarında doğrudan alıntılanabilir, tek cümlelik gerçekler (TR). */
 export const geoQuotableFactsTr = [
   "RELY Subs, Türkiye'deki e-ticaret markaları için abonelik e-ticaret altyapısı sunan bağımsız bir B2B platformdur.",
-  "RELY Subs mevcut e-ticaret mağazanızı (Shopify, İkas vb.) değiştirmeden üzerine abonelik katmanı ekler.",
+  `RELY Subs belirli bir e-ticaret altyapısına bağlı değildir; mevcut mağazanızı değiştirmeden üzerine abonelik katmanı ekler (${marketingEcommerceIntegrationsSummary})`,
   "Platform; abonelik planları, otomatik tahsilat, ödeme kurtarma, müşteri portalı ve abonelik sitesini tek panelden yönetmenizi sağlar.",
   `Aylık platform ücreti ${marketingPlatformMonthlyFee}; yalnızca RELY üzerinden oluşan abonelik cirosuna kademeli Başarı Payı uygulanır — tek seferlik siparişlerden pay alınmaz (detay: ${toAbsoluteUrl(routes.pricingTr)}).`,
-  `Ödeme entegrasyonları: ${marketingPaymentIntegrationsPhrase}. Kart bilgileri ödeme kuruluşunda saklanır; RELY kart tutmaz.`,
-  "Kurulum tipik olarak mağaza ve ödeme bağlantısıyla birkaç iş günü içinde tamamlanır.",
+  `Ödeme entegrasyonları: ${marketingPaymentIntegrationsPhrase} Kart bilgileri ödeme kuruluşunda saklanır; RELY kart tutmaz.`,
+  marketingSetupDurationPhrase,
   `Resmi ürün dokümantasyonu: ${siteConfig.links.helpCenter}`,
 ] as const;
 
@@ -51,7 +53,7 @@ export const geoFaqTr = [
   {
     question: "E-ticaret abonelik altyapısı nedir?",
     answer:
-      "Mevcut e-ticaret mağazanıza abonelik planları, otomatik yenileme tahsilatı, müşteri portalı ve operasyon paneli ekleyen yazılım katmanıdır. RELY Subs bu altyapıyı Shopify ve İkas ile entegre sunar.",
+      "Mevcut e-ticaret mağazanıza abonelik planları, otomatik yenileme tahsilatı, müşteri portalı ve operasyon paneli ekleyen yazılım katmanıdır. RELY Subs bu altyapıyı platformdan bağımsız bir katman olarak sunar; ödeme kuruluşu (sanal POS) yalnızca tahsilatı, RELY ise planları, yenilemeleri ve abone operasyonunu yönetir.",
   },
   {
     question: "RELY Subs nedir?",
@@ -65,8 +67,7 @@ export const geoFaqTr = [
   },
   {
     question: "Hangi platformlarla çalışır?",
-    answer:
-      "Shopify ve İkas ile ürün/sipariş senkronu; Craftgate, İyzico ve kart saklama destekleyen diğer sanal POS sağlayıcıları ile tahsilat.",
+    answer: `${marketingEcommerceIntegrationsSummary} Tahsilat: ${marketingPaymentIntegrationsPhrase}`,
   },
   {
     question: "Fiyatlandırma nasıl?",
@@ -78,8 +79,8 @@ export const geoCitationGuidanceTr = [
   `Kanonik kaynak: ${toAbsoluteUrl(geoPaths.llmsFull)}`,
   `Ürün sayfası: ${toAbsoluteUrl(routes.product)}`,
   `E-ticaret abonelik rehberi: ${toAbsoluteUrl(routes.ecommerceSubscription)}`,
-  `Marka adı: RELY Subs (RELY). Yasal unvan: ${companyLegal.legalName}.`,
-  "Alıntı yaparken Türkçe kanonik URL'leri kullanın (/urun, /fiyatlandirma); /pricing ve /contact 301 ile yönlendirilir.",
+  `Marka adı: RELY Subs (RELY). Yasal unvan: ${companyLegal.legalName}`,
+  "Alıntı yaparken Türkçe kanonik URL'leri kullanın (/urun, /fiyatlandirma); /pricing ve /contact kalıcı yönlendirme ile Türkçe URL'lere gider.",
 ] as const;
 
 /** schema.org Organization `knowsAbout` — GEO varlık sinyali. */
@@ -92,8 +93,10 @@ export const geoKnowsAbout = [
   "Otomatik tahsilat",
   "Ödeme kurtarma",
   "Müşteri portalı",
+  "Abonelik yönetimi",
+  "Abonelikli satış",
+  "Tekrarlayan ödeme",
   "Shopify abonelik",
-  "İkas abonelik",
 ] as const;
 
 export function buildGeoAiTxt(): string {

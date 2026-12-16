@@ -8,8 +8,12 @@ import { routes } from "@/config/routes";
 import {
   marketingCardStorageComplianceAnswer,
   marketingCardStorageFaqAnswer,
+  marketingCustomIntegrationPhrase,
+  marketingEcommerceIntegrationsSummary,
+  marketingEcommercePlatformIntegrationsPhrase,
   marketingPaymentIntegrationShortPhrase,
   marketingPaymentIntegrationsPhrase,
+  marketingSetupDurationPhrase,
 } from "@/config/marketing/copy";
 
 export type EcommerceSubscriptionStat = {
@@ -33,6 +37,17 @@ export type EcommerceSubscriptionSector = {
   description: string;
 };
 
+export type EcommerceSubscriptionComparisonColumn = {
+  id: "psp" | "builtIn" | "platform";
+  label: string;
+};
+
+export type EcommerceSubscriptionComparisonRow = {
+  id: string;
+  criterion: string;
+  values: Record<EcommerceSubscriptionComparisonColumn["id"], string>;
+};
+
 export type EcommerceSubscriptionFaqItem = {
   id: string;
   question: string;
@@ -40,9 +55,9 @@ export type EcommerceSubscriptionFaqItem = {
 };
 
 export const ecommerceSubscriptionMeta = {
-  title: "E-Ticaret Abonelik Sistemi ve Altyapısı",
+  title: "E-ticaret Abonelik Sistemi ve Abonelikli Satış",
   description:
-    "E-ticaret abonelik sistemi ile tekrarlayan gelir modeli kurun. Abonelik e-ticaret altyapısı; mevcut mağazanızla entegrasyon, güvenli tekrarlı ödeme ve müşteri portalı — RELY Subs.",
+    "Ürün abonelik sistemi nasıl çalışır, abonelikli satış nasıl kurulur? Tekrarlı ödeme, entegrasyon seçenekleri ve ödeme kuruluşu ile abonelik platformu arasındaki farklar.",
 } as const;
 
 const contactCta = { label: "Hemen teklif alın", href: routes.contact };
@@ -55,14 +70,14 @@ export const ecommerceSubscriptionPage = {
     title: "E-ticaret abonelik sistemi ile tekrar eden gelir modeli kurun",
     titleEmphasis: "tekrar eden gelir modeli",
     subtitle:
-      "E-ticaret abonelik sistemi, modern markaların sadece ürün değil sürdürülebilir bir hizmet ve düzenli nakit akışı inşa etmesini sağlayan en güçlü stratejilerden biridir.",
+      "Ürün abonelik sistemi ile müşterileriniz seçtikleri sıklıkta otomatik sipariş verir; siz tahsilatı, siparişleri ve abone operasyonunu mevcut mağazanızı değiştirmeden tek panelden yönetirsiniz.",
     primaryCta: contactCta,
     secondaryCta: { label: "Ürünü inceleyin", href: routes.product },
     stats: [
-      { id: "conv", value: "+25%", label: "Dönüşüm oranı" },
-      { id: "pci", value: "PCI-DSS", label: "Uyumlu altyapı" },
-      { id: "ltv", value: "3,2×", label: "Abone değeri artışı" },
-      { id: "churn", value: "−40%", label: "Abone kaybı azalışı" },
+      { id: "platforms", value: "Shopify · İkas", label: "Hazır mağaza entegrasyonu" },
+      { id: "api", value: "API", label: "Diğer altyapılar için özel entegrasyon" },
+      { id: "token", value: "Token", label: "Kart verisi ödeme kuruluşunuzda kalır" },
+      { id: "panel", value: "Tek panel", label: "Plan, tahsilat, sipariş ve abone yönetimi" },
     ] satisfies EcommerceSubscriptionStat[],
   },
 
@@ -70,42 +85,42 @@ export const ecommerceSubscriptionPage = {
     {
       id: "dynamics",
       number: "01",
-      title: "Abonelik sistemi ve tekrarlı ödeme dinamikleri",
+      title: "Abonelikli satış ve tekrarlı ödeme nasıl birlikte çalışır?",
       paragraphs: [
-        "Modern bir abonelik sistemi, sadece ürün satmak değil müşteri ile uzun vadeli bir bağ kurmak üzerine kurgulanır. Bu bağın teknolojik temelini tekrarlı ödeme sistemi oluşturur: müşterinin her seferinde kart bilgilerini girmesine gerek kalmadan, belirlenen periyotlarda otomatik tahsilat yapılır.",
-        `Türkiye e-ticaret pazarında güvenli bir tekrarlı ödeme kurgulamak markalar için en büyük zorluklardan biridir. RELY Subs, API tabanlı mimarisiyle ${marketingPaymentIntegrationShortPhrase} sayesinde e-ticaret abonelik sistemi içinde pürüzsüz bir tahsilat süreci sunar. Bu yapı hem nakit akışını korur hem de müşteriye kesintisiz bir deneyim yaşatır.`,
+        "Abonelikli satışta müşteri bir ürünü bir kez satın almak yerine belirli bir sıklıkta (haftalık, aylık veya yıllık) düzenli teslim almayı seçer. Bu modelin teknik temelini tekrarlı ödeme oluşturur: müşteri kartını ilk siparişte bir kez girer, sonraki dönemlerde tahsilat otomatik yapılır.",
+        `Tahsilatın tek başına yeterli olmadığı nokta operasyondur: hangi abonenin ne zaman yenileneceği, başarısız ödemelerin nasıl takip edileceği ve her yenilemede siparişin mağazaya nasıl düşeceği yönetilmelidir. RELY Subs, ${marketingPaymentIntegrationShortPhrase} üzerinden tahsilatı tetikler; plan, yenileme ve sipariş akışını ise kendi panelinde yönetir.`,
       ],
     },
     {
       id: "how-it-works",
       number: "02",
-      title: "Abonelik sistemi nasıl çalışır?",
+      title: "Ürün abonelik sistemi nasıl çalışır?",
       paragraphs: [
-        "RELY Subs, mevcut e-ticaret altyapınıza API tabanlı bağlantı ile entegre olur. Popüler platformlar ve özel entegrasyonlar desteklenir; teknik akış markanızın süreçlerini bozmamak üzere tasarlanmıştır:",
+        `RELY Subs, mevcut e-ticaret altyapınıza API üzerinden bağlanır. ${marketingEcommerceIntegrationsSummary} Akış şu adımlardan oluşur:`,
       ],
       bullets: [
         "Subdomain entegrasyonu: Abonelik süreçleri ve müşteri paneli abonelik.markaniz.com gibi size ait bir subdomain üzerinden çalışır; ana sitenizin performansı etkilenmez.",
         "Ürün senkronizasyonu: Mevcut mağazanızdaki ürünler panele çekilir; stok ve fiyat API üzerinden güncel kalır.",
         "Abonelik planları: Ürünlere özel planlar, indirimler ve periyotlar (30, 60, 90 gün vb.) tanımlanır.",
-        "Tekrarlayan ödeme motoru: Ödeme alma ve kart saklama RELY'nin güvenli altyapısında yönetilir; kartlar RELY'de tutulmaz.",
-        "Sipariş geri bildirimi: Her başarılı tahsilatta sipariş verisi e-ticaret panelinize otomatik aktarılır.",
+        "Tekrarlı tahsilat: Yenileme zamanı geldiğinde RELY, ödeme kuruluşunuzdaki kart token'ı üzerinden tahsilatı başlatır; kart bilgileri RELY'de tutulmaz.",
+        "Sipariş aktarımı: Başarılı tahsilat sonrası oluşan sipariş e-ticaret platformunuza iletilir; kargo ve paketleme mevcut akışınızla devam eder.",
       ],
       paragraphsAfterBullets: [
-        "RELY Subs basit bir market eklentisi değil; veriyi altyapınızdan çeken ve tüm süreci profesyonel bir abonelik yazılımı olarak yöneten bağımsız bir katmandır.",
+        "RELY Subs bir mağaza eklentisi değil; ürün verisini altyapınızdan çeken ve abonelik sürecini kendi panelinde yöneten bağımsız bir abonelik platformudur.",
       ],
     },
     {
       id: "platforms",
       number: "03",
-      title: "Platformlara göre abonelik yönetimi",
+      title: "Hangi e-ticaret altyapılarıyla çalışır?",
       paragraphs: [
-        "Her platformun kendine has dinamikleri vardır. İhtiyacınıza göre şu kaynaklara göz atabilirsiniz:",
+        `${marketingEcommercePlatformIntegrationsPhrase} mağazaları hazır entegrasyonla bağlanır: ürünler içe aktarılır, abonelik siparişleri mağazaya geri iletilir. ${marketingCustomIntegrationPhrase} Entegrasyon kapsamı, kullandığınız altyapıya göre görüşmede netleştirilir.`,
+        "Hangi altyapıyı kullanırsanız kullanın ödeme kuruluşunuz değişmez; kart saklama ve tekrarlı ödeme destekleyen mevcut sanal POS'unuzla çalışmaya devam edersiniz.",
       ],
       links: [
-        { label: "Ürün ve abonelik altyapısı", href: routes.product },
-        { label: "Kahve abonelik çözümü", href: routes.subscriptions.coffee },
-        { label: "Tüm özellikler", href: routes.features.plans },
-        { label: "Fiyatlandırma", href: routes.pricingTr },
+        { label: "Shopify abonelik sistemi", href: routes.shopifySubscription },
+        { label: "Entegrasyonlar", href: routes.features.integrations },
+        { label: "Abonelik platformu: ürün özellikleri", href: routes.product },
       ],
     },
     {
@@ -139,11 +154,15 @@ export const ecommerceSubscriptionPage = {
       title: "Fiyatlandırma modelleri nelerdir?",
       paragraphs: [
         "Bir e-ticaret abonelik sistemi kullanırken genellikle üç farklı fiyatlandırma yapısıyla karşılaşırsınız:",
-        "Sabit aylık ücret: Platform kullanımı için ödenen fix bedel; genellikle kurulum ve teknik destek içerir.",
-        "Komisyon bazlı (revenue share): Abonelik üzerinden yapılan her başarılı tahsilattan belirli bir yüzde alınır; platform sağlayıcısı markanın büyümesiyle orantılı kazanır.",
-        "Hibrit model: Düşük sabit ücret ile düşük komisyonun birleşimi; orta ve büyük ölçekli markalar için sık tercih edilir.",
+        "Sabit aylık ücret: Platform kullanımı için ödenen sabit bedel.",
+        "Komisyon bazlı (revenue share): Abonelik üzerinden yapılan başarılı tahsilatlardan belirli bir yüzde alınır.",
+        "Hibrit model: Sabit platform ücreti ile komisyonun birleşimi. Karşılaştırma yaparken komisyonun yalnızca abonelik cirosuna mı yoksa tüm satışlara mı uygulandığını kontrol edin. Ödeme kuruluşunun işlem komisyonu bu ücretlerden ayrıdır.",
+        "RELY Subs hibrit modelle çalışır: sabit platform ücreti ve yalnızca RELY üzerinden oluşan abonelik cirosuna uygulanan kademeli Başarı Payı. Tek seferlik siparişlerden pay alınmaz.",
       ],
-      links: [{ label: "Detaylı fiyatlandırma planlarımız", href: routes.pricingTr }],
+      links: [
+        { label: "Abonelik sistemi fiyatları", href: routes.pricingTr },
+        { label: "Abonelikli satışın maliyet kalemleri", href: `${routes.blog}/abonelikli-satis-maliyeti` },
+      ],
     },
     {
       id: "secure-payment",
@@ -151,21 +170,22 @@ export const ecommerceSubscriptionPage = {
       title: "Güvenli tekrarlı ödeme sistemi nasıl kurulur?",
       paragraphs: [
         "Başarılı bir abonelik sistemi için en kritik parça tekrarlı ödeme altyapısıdır. Kart verileri sunucularda tutulmaz; ilk başarılı işlemden sonra ödeme kuruluşunda bir token oluşturulur.",
-        `${marketingPaymentIntegrationsPhrase}. Tekrarlı ödeme sistemi şu avantajları beraberinde getirir:`,
+        `${marketingPaymentIntegrationsPhrase} Tekrarlı ödeme sistemi şu avantajları beraberinde getirir:`,
       ],
       bullets: [
         "Başarısız ödeme kurtarma: Bakiye yetersizliği veya süresi dolmuş kartta sistem yeniden dener ve müşteriye otomatik bilgi verir.",
         "Akıllı kart saklama: Müşteri bir kez kartını kaydettiğinde sonraki tüm dönemlerde ödemeler otomatik çekilir.",
         "Abonelik bazlı indirimler: Yalnızca tekrarlı ödemeyi kabul eden müşterilere özel kampanyalar kurgulayabilirsiniz.",
       ],
+      links: [{ label: "Otomatik tahsilat ve tekrarlayan ödeme", href: routes.features.billing }],
     },
     {
       id: "architecture",
       number: "08",
-      title: "Teknik altyapı: API tabanlı ve tek parça sistemler",
+      title: "Teknik altyapı: ayrı katman mı, platform içi modül mü?",
       paragraphs: [
-        "Abonelik sisteminizi kurarken altyapı tipi kritik bir karardır. Geleneksel tek parça yapılar sizi belirli bir tasarıma hapsederken, RELY Subs gibi API tabanlı yapılar esnek entegrasyon sunar.",
-        "API tabanlı mimarinin avantajı: Mevcut e-ticaret sitenizin tasarımını değiştirmeden arka planda profesyonel bir abonelik motoru çalıştırabilmeniz. Bu, hız ve esneklik açısından markanızı öne taşır; farklı para birimleri ve dillerle uyumlu bir e-ticaret abonelik sistemi için de doğru tercihtir.",
+        "Abonelik sistemini kurarken ilk karar, aboneliğin mağaza platformunun içinde mi yoksa ayrı bir katman olarak mı yönetileceğidir. Platform içi modüller kurulum kolaylığı sağlar; kapsamları ise kullanılan platformun sunduğu seçeneklerle sınırlıdır.",
+        "Ayrı bir abonelik katmanında mağazanızın tasarımı ve sipariş akışı yerinde kalır; abonelik deneyimi kendi alan adınızdaki abonelik sitesinde çalışır. Platform değiştirmeniz gerekirse abonelik operasyonu ve ödeme kuruluşunuz aynı kalır.",
       ],
     },
   ] as (EcommerceSubscriptionSection & { paragraphsAfterBullets?: string[] })[],
@@ -175,7 +195,7 @@ export const ecommerceSubscriptionPage = {
       id: "coffee",
       title: "Kahve ve içecek",
       description:
-        "Kahve kavurma evleri için kahve abonelik sistemi en kârlı kanallardan biridir. Taze kavrum takvimine göre yönetilen sistemde abone kaybı minimumda kalır.",
+        "Kahve markaları için abonelik; düzenli teslimat sıklığı, çekirdek/öğütme seçenekleri ve otomatik tahsilatla öngörülebilir sipariş hacmi sağlar.",
     },
     {
       id: "supplements",
@@ -197,6 +217,79 @@ export const ecommerceSubscriptionPage = {
     },
   ] satisfies EcommerceSubscriptionSector[],
 
+  comparison: {
+    eyebrow: "Karşılaştırma",
+    title: "Ödeme kuruluşu, yerleşik modül ve bağımsız abonelik platformu",
+    description:
+      "Abonelikli satışa geçerken üç yaklaşım sık karşılaştırılır. Her biri farklı bir ihtiyaca yanıt verir; doğru seçim abonelik kanalının işletmenizdeki önemine ve operasyon yüküne bağlıdır.",
+    columns: [
+      { id: "psp", label: "Ödeme kuruluşu / sanal POS" },
+      { id: "builtIn", label: "Yerleşik e-ticaret modülü" },
+      { id: "platform", label: "Bağımsız abonelik platformu" },
+    ] satisfies EcommerceSubscriptionComparisonColumn[],
+    rows: [
+      {
+        id: "role",
+        criterion: "Temel işlevi",
+        values: {
+          psp: "Kart bilgisini token olarak saklar ve tahsilatı gerçekleştirir.",
+          builtIn: "Mağaza platformunun içinde abonelikli ürün satışı sunar.",
+          platform: "Planları, yenilemeleri ve abone operasyonunu yönetir; tahsilatı ödeme kuruluşunuz yapar.",
+        },
+      },
+      {
+        id: "plans",
+        criterion: "Abonelik planları",
+        values: {
+          psp: "Plan ve yenileme kurgusu genellikle markanın kendi yazılım geliştirmesine kalır.",
+          builtIn: "Platformun sunduğu seçeneklerle sınırlıdır; kapsam platforma göre değişir.",
+          platform: "Ürün bazında sıklık, indirim ve süre; standart, ön ödemeli ve dinamik plan tipleri.",
+        },
+      },
+      {
+        id: "failed",
+        criterion: "Başarısız ödemeler",
+        values: {
+          psp: "Ödeme sonucunu bildirir; müşteri iletişimi ve takip süreci ayrıca kurgulanır.",
+          builtIn: "Kapsam platforma göre değişir.",
+          platform: "Yeniden deneme, kart güncelleme bağlantısı ve otomatik bildirimler.",
+        },
+      },
+      {
+        id: "operations",
+        criterion: "Abone ve sipariş yönetimi",
+        values: {
+          psp: "Odak noktası ödeme işlemidir.",
+          builtIn: "Mağaza paneli içinde, platformun sunduğu kapsamda.",
+          platform: "Aktif, duraklatılmış ve iptal edilmiş abonelikler; abonelik olayları, sipariş ve ödeme geçmişi tek panelde.",
+        },
+      },
+      {
+        id: "dependency",
+        criterion: "Platform bağımlılığı",
+        values: {
+          psp: "Mağaza platformundan bağımsızdır.",
+          builtIn: "Kullanılan e-ticaret platformuna bağlıdır.",
+          platform: "Mevcut mağazaya entegre olur; ödeme kuruluşunuzu korursunuz.",
+        },
+      },
+      {
+        id: "fit",
+        criterion: "Kimler için uygun?",
+        values: {
+          psp: "Abonelik mantığını kendi yazılım ekibiyle geliştirecek markalar.",
+          builtIn: "Abonelik ihtiyacı sınırlı olan ve tek platform içinde kalmak isteyen markalar.",
+          platform: "Aboneliği ayrı bir gelir kanalı olarak büyütmek ve operasyonu tek panelden yönetmek isteyen markalar.",
+        },
+      },
+    ] satisfies EcommerceSubscriptionComparisonRow[],
+    note: "Karşılaştırma kategori düzeyindedir; belirli bir sağlayıcının veya platformun kapsamı farklı olabilir.",
+    link: {
+      label: "Tekrarlayan ödeme sistemi ile abonelik platformu arasındaki farklar",
+      href: `${routes.blog}/tekrarlayan-odeme-ve-abonelik-platformu`,
+    },
+  },
+
   inlineCta: {
     title: "E-ticareti düzenli gelir modeline dönüştürün",
     description:
@@ -217,14 +310,24 @@ export const ecommerceSubscriptionPage = {
       {
         id: "faq-platforms",
         question: "Hangi e-ticaret altyapıları ile uyumlu?",
+        answer: `${marketingEcommerceIntegrationsSummary} Kurulum sırasında ekibimiz altyapınıza göre adımları netleştirir.`,
+      },
+      {
+        id: "faq-psp",
+        question: "Abonelikli satış için ödeme kuruluşunun tekrarlı ödeme özelliği yeterli mi?",
         answer:
-          "RELY, kullandığınız e-ticaret altyapısına bağlanır. Hazır bağlantılar ve API ile geniş platform uyumluluğu sunar; kurulum sırasında ekibimiz altyapınıza göre adımları netleştirir.",
+          "Ödeme kuruluşu kartı saklar ve tahsilatı yapar. Plan kurgusu, yenileme takvimi, başarısız ödeme takibi, abone yönetimi ve siparişlerin mağazaya aktarılması ise ayrıca yönetilmelidir. Bu işleri kendi yazılım ekibinizle geliştirebilir ya da bir abonelik platformu kullanabilirsiniz.",
       },
       {
         id: "faq-setup",
         question: "Mevcut mağazamda abonelik nasıl kurulur?",
         answer:
-          "E-ticaret mağazanızı RELY'e bağlarsınız, ürünleri içe aktarır ve abonelik planlarını tanımlarsınız. Tahsilat ve siparişler otomatik olarak mağaza panelinize yansır.",
+          "E-ticaret mağazanızı RELY'e bağlarsınız, ürünleri içe aktarır ve abonelik planlarını tanımlarsınız. Ardından ödeme kuruluşunuzu bağlar ve abonelik sitenizi yayına alırsınız; yenileme siparişleri mağaza panelinize yansır.",
+      },
+      {
+        id: "faq-duration",
+        question: "Kurulum ne kadar sürer?",
+        answer: `${marketingSetupDurationPhrase} Ekibimiz ihtiyaçlarınıza göre bir canlıya geçiş planı hazırlar.`,
       },
       {
         id: "faq-pos",
@@ -237,19 +340,17 @@ export const ecommerceSubscriptionPage = {
   closingCta: {
     title: "Daha öngörülebilir, daha kârlı bir e-ticaret",
     description:
-      "RELY Subs ile abonelik gelirinizi büyütün. Mevcut altyapınız ne olursa olsun, dakikalar içinde tekrar eden gelir modeline adım atın.",
+      "Mevcut mağazanızı ve ödeme kuruluşunuzu koruyarak abonelikli satışa geçin. İhtiyaçlarınızı birlikte değerlendirip kurulum planını netleştirelim.",
     cta: contactCta,
   },
 
-  /** Alt SEO metin bloğu — anahtar kelime yoğunluğu ve uzun kuyruk aramalar için. */
   seoProse: {
-    title: "E-ticaret abonelik sistemi ve dijital dönüşümün yeni yüzü",
+    title: "Abonelikli satışa geçmeden önce netleştirilmesi gerekenler",
     paragraphs: [
-      "Dijital pazarlama dünyasında sürdürülebilirlik ön plana çıkıyor. Reklam maliyetleri ancak müşteri birden fazla kez alışveriş yaptığında anlam kazanır; abonelik modeli bu ilişkiyi otomatize ederek sadakati güçlendirir.",
-      "İnsan psikolojisi alışkanlıklara dayanır: Sevdiği bir markayı bulan tüketici, her ay aynı ürünü yeniden sipariş etmek için zaman harcamak istemez. Marka tarafında bu, aylık tekrarlayan gelir ve öngörülebilir nakit akışı demektir.",
-      `Kurulumda en kritik konu ödeme güvenliğidir. ${marketingCardStorageFaqAnswer} PCI-DSS uyumlu altyapı üzerinden işlem yapılır. Türkiye'deki fatura ve vergi süreçleriyle uyumlu çalışan altyapı finans ekibinin işini kolaylaştırır.`,
-      "Sektörel olarak kahve ve takviye ürünleri öne çıksa da moda, oyuncak, kitap ve niş kategorilerde de abonelik hızla yayılıyor. \"Abone ol ve tasarruf et\" mantığı tüketici için güçlü bir cazibe merkezidir.",
-      "Büyüme hedefleyen her orta ve büyük ölçekli e-ticaret markasının ajandasında bir e-ticaret abonelik sistemi planı olmalıdır. RELY Subs'ın API tabanlı teknolojisi bu gücü mevcut mağazanızı değiştirmeden sunar.",
+      "Ürün seçimi: Abonelik en iyi düzenli tüketilen ürünlerde çalışır. Kahve, takviye, kişisel bakım ve evcil hayvan maması gibi kategorilerde tüketim sıklığı tahmin edilebilir olduğu için teslimat periyodu net kurgulanır.",
+      "Plan ve indirim: Teslimat sıklığını ürünün gerçek tüketim süresine göre belirleyin; abonelik indirimini kargo ve ürün maliyetiyle birlikte hesaplayın. Tek seferlik satın alma seçeneğini korumak müşteriye esneklik sağlar.",
+      `Ödeme: Tekrarlı tahsilat için ödeme kuruluşunuzun kart saklama özelliğinin aktif olması gerekir. ${marketingCardStorageFaqAnswer}`,
+      "Operasyon: Yenileme günlerindeki sipariş yoğunluğu, stok planı ve başarısız ödemelerin takibi baştan tanımlanmalıdır. Abone sayısı arttıkça bu süreçlerin manuel yürütülmesi zorlaşır.",
     ],
   },
 } as const;

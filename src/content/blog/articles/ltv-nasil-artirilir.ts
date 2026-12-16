@@ -84,11 +84,11 @@ export const articleBody = {
     },
     {
       type: "p",
-      text: "Kozmetik markası: İptal akışında «bir ay duraklat» seçeneği voluntary churn’ü %12 düşürdü; 6 aylık LTV/CAC 2,1’den 3,4’e çıktı.",
+      text: "Örnek senaryo (varsayımsal): İptal akışında «bir ay duraklat» seçeneği voluntary churn’ü düşürebilir ve LTV/CAC’yi iyileştirebilir; etki markaya ve teklife göre değişir.",
     },
     {
       type: "p",
-      text: "Supplement markası: Başarısız ödeme recovery %41’e çıkarıldı (Craftgate retry + NetGSM hatırlatma, RELY dunning); involuntary churn kaynaklı LTV kaybı yarıya indi.",
+      text: "Örnek senaryo (varsayımsal): Başarısız ödeme yeniden denemesi, SMS/e-posta hatırlatması ve dunning akışı birlikte çalıştığında involuntary churn kaynaklı LTV kaybı azaltılabilir; oranlar markaya göre değişir.",
     },
     {
       type: "h2",

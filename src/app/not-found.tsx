@@ -4,10 +4,11 @@ import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { routes } from "@/config/routes";
 import { SEO_ROBOTS_NOINDEX } from "@/lib/seo/constants";
+import { buildSeoTitle } from "@/lib/seo/title";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Rely Subs | Sayfa bulunamadı",
+  title: buildSeoTitle("Sayfa bulunamadı"),
   description: "Aradığınız sayfa bulunamadı.",
   robots: SEO_ROBOTS_NOINDEX,
 };

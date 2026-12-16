@@ -42,7 +42,7 @@ export const homeVerticals = {
       stat: "Esnek teslimat sunulduğunda kahve aboneleri belirgin şekilde daha uzun kalıyor.",
       icon: "coffee",
       href: routes.subscriptions.coffee,
-      image: "/images/verticals/home/coffee.webp",
+      image: "/images/verticals/editorial/home/coffee.webp",
     },
     {
       id: "vert-beauty",
@@ -50,7 +50,7 @@ export const homeVerticals = {
       stat: "Aboneler, kutusunu kişiselleştirebildiği markaları tercih ediyor.",
       icon: "beauty",
       href: routes.subscriptions.beauty,
-      image: "/images/verticals/home/beauty.webp",
+      image: "/images/verticals/editorial/home/beauty.webp",
     },
     {
       id: "vert-supplements",
@@ -58,7 +58,7 @@ export const homeVerticals = {
       stat: "Müşteriler tek tek sipariş yerine düzenli aboneliği tercih ediyor.",
       icon: "supplements",
       href: routes.subscriptions.supplements,
-      image: "/images/verticals/home/supplements.webp",
+      image: "/images/verticals/editorial/home/supplements.webp",
     },
     {
       id: "vert-pet",
@@ -66,7 +66,7 @@ export const homeVerticals = {
       stat: "Pet sahipleri için otomatik teslimat en pratik satın alma yolu.",
       icon: "petFood",
       href: routes.subscriptions.petFood,
-      image: "/images/verticals/home/pet-food.webp",
+      image: "/images/verticals/editorial/home/pet-food.webp",
     },
     {
       id: "vert-food",
@@ -74,7 +74,7 @@ export const homeVerticals = {
       stat: "Haftalık menü ve esnek teslimatla yemek kiti aboneleri düzenli kalır.",
       icon: "food",
       href: routes.subscriptions.mealKits,
-      image: "/images/verticals/home/food.webp",
+      image: "/images/verticals/editorial/home/food.webp",
     },
     {
       id: "vert-wellness",
@@ -82,7 +82,7 @@ export const homeVerticals = {
       stat: "Düzenli kullanım alışkanlığı, wellness ürünlerini aboneliğe çok uygun kılar.",
       icon: "wellness",
       href: routes.subscriptions.wellness,
-      image: "/images/verticals/home/wellness.webp",
+      image: "/images/verticals/editorial/home/wellness.webp",
     },
     {
       id: "vert-snacks",
@@ -90,7 +90,7 @@ export const homeVerticals = {
       stat: "Protein bar ve kutu abonelikleri, düzenli tüketimle sadakati yükseltir.",
       icon: "snacks",
       href: routes.subscriptions.healthySnacks,
-      image: "/images/verticals/home/healthy-snacks.webp",
+      image: "/images/verticals/editorial/home/healthy-snacks.webp",
     },
     {
       id: "vert-grocery",
@@ -98,7 +98,7 @@ export const homeVerticals = {
       stat: "Temel gıda ve sarf ürünlerinde yenileme aboneliği operasyonu sadeleştirir.",
       icon: "grocery",
       href: routes.subscriptions.grocery,
-      image: "/images/verticals/home/grocery.webp",
+      image: "/images/verticals/editorial/home/grocery.webp",
     },
     {
       id: "vert-beverage",
@@ -106,7 +106,7 @@ export const homeVerticals = {
       stat: "Bitki çayı, meyve suyu ve sağlıklı içeceklerde ritim abonelikle korunur.",
       icon: "beverage",
       href: routes.subscriptions.functionalBeverages,
-      image: "/images/verticals/home/functional-beverages.webp",
+      image: "/images/verticals/editorial/home/functional-beverages.webp",
     },
   ] satisfies HomeVertical[],
 } as const;

@@ -1,47 +1,17 @@
-import type { ComponentType, CSSProperties } from "react";
+import type { CSSProperties } from "react";
 
 import Link from "next/link";
-import {
-  Apple,
-  Coffee,
-  CupSoda,
-  Dumbbell,
-  HeartPulse,
-  PawPrint,
-  Pill,
-  ShoppingBasket,
-  Sparkles,
-  UtensilsCrossed,
-} from "lucide-react";
 
 import { MarketingFillImage } from "@/components/marketing/marketing-fill-image";
 import { InfrastructureEyebrow } from "@/components/sections/headings/infrastructure-eyebrow";
 import { MarketingSection } from "@/components/sections/shell/marketing-section";
 import { cardAccentColorVar, getCardAccent } from "@/config/marketing/card-accents";
 import { homeMarketingSectionShell } from "@/config/marketing/home-section-shell";
-import {
-  homeVerticals,
-  type HomeVertical,
-  type HomeVerticalIcon,
-} from "@/content/marketing/home-verticals";
+import { homeVerticals, type HomeVertical } from "@/content/marketing/home-verticals";
 import { textRoleClassName } from "@/design-system/tokens";
 import { cn } from "@/lib/utils";
 
-const verticalIcon: Record<HomeVerticalIcon, ComponentType<{ className?: string }>> = {
-  coffee: Coffee,
-  beauty: Sparkles,
-  supplements: Pill,
-  petFood: PawPrint,
-  food: UtensilsCrossed,
-  wellness: HeartPulse,
-  snacks: Apple,
-  grocery: ShoppingBasket,
-  beverage: CupSoda,
-  protein: Dumbbell,
-};
-
 function VerticalCard({ item, index }: { item: HomeVertical; index: number }) {
-  const Icon = verticalIcon[item.icon];
   const accent = cardAccentColorVar[getCardAccent(index)];
 
   const fallbackBackground = `radial-gradient(125% 100% at 78% 8%, color-mix(in oklab, ${accent} 42%, transparent), transparent 62%), linear-gradient(155deg, #11314a 0%, #0a1f30 100%)`;
@@ -77,7 +47,6 @@ function VerticalCard({ item, index }: { item: HomeVertical; index: number }) {
             : "from-[#06182a]/90 via-[#06182a]/35 to-transparent",
         )}
       />
-      <Icon className="pointer-events-none absolute right-4 top-4 z-[2] size-9 text-white/15 md:size-10" />
       <div className="relative z-[2] p-5 md:p-6">
         <h3 className="font-heading text-[1.0625rem] font-semibold leading-tight tracking-[var(--tracking-editorial)] text-white md:text-[1.1875rem]">
           {item.name}

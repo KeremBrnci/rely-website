@@ -463,26 +463,33 @@ function SiteHeaderInner({ className }: SiteHeaderProps) {
 
       <SiteHeaderMobileNav open={showMobileNav} onClose={closeMobileNav} />
 
-      {openMenu && isDesktopNav && megaMenuAnchor ? (
-        <ViewportMegaMenu
-          menuKey={openMenu}
-          anchor={megaMenuAnchor}
-          onClearCloseTimer={clearCloseTimer}
-          onScheduleClose={scheduleClose}
-        />
-      ) : null}
+      {mainNavigation
+        .filter((item) => item.megaMenu)
+        .map((item) => (
+          <ViewportMegaMenu
+            key={item.title}
+            menuKey={item.title}
+            open={openMenu === item.title && isDesktopNav && megaMenuAnchor !== null}
+            anchor={megaMenuAnchor}
+            onClearCloseTimer={clearCloseTimer}
+            onScheduleClose={scheduleClose}
+          />
+        ))}
     </header>
   );
 }
 
+/** Kapalıyken de DOM'da (display: none) kalır — mega menü linkleri sunucu HTML'inde taranabilir. */
 function ViewportMegaMenu({
   menuKey,
+  open,
   anchor,
   onClearCloseTimer,
   onScheduleClose,
 }: {
   menuKey: string;
-  anchor: MegaMenuAnchor;
+  open: boolean;
+  anchor: MegaMenuAnchor | null;
   onClearCloseTimer: () => void;
   onScheduleClose: () => void;
 }) {
@@ -492,7 +499,7 @@ function ViewportMegaMenu({
 
   return (
     <div
-      className={cn(megaMenuViewportLayerClassName, "pointer-events-none")}
+      className={cn(open ? megaMenuViewportLayerClassName : "hidden", "pointer-events-none")}
       onMouseEnter={onClearCloseTimer}
       onMouseLeave={onScheduleClose}
     >
@@ -500,7 +507,7 @@ function ViewportMegaMenu({
         className={cn("pointer-events-auto w-max px-3 pt-1", megaMenuViewportMaxWidthClassName)}
         style={{
           position: "fixed",
-          left: anchor.centerX,
+          left: anchor?.centerX ?? "50%",
           top: "var(--site-header-mega-menu-top, var(--site-header-offset))",
           transform: "translateX(-50%)",
         }}

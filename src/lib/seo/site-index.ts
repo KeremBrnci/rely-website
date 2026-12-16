@@ -5,7 +5,13 @@
 import { routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 import { blogPostsMeta } from "@/content/blog/post-meta";
+import { aboutPageMeta } from "@/content/marketing/about-page";
 import { featuresContent, featuresOrder, type FeatureKey } from "@/content/marketing/features";
+import {
+  featuresHubMeta,
+  sectorsHubMeta,
+} from "@/content/marketing/hub-pages";
+import { shopifySubscriptionMeta } from "@/content/marketing/shopify-subscription";
 import { solutionsContent, solutionsOrder, type SolutionKey } from "@/content/marketing/solutions";
 import {
   getSubscriptionVerticalBySlug,
@@ -28,7 +34,7 @@ export type SiteUrlEntry = {
   description?: string;
   priority: number;
   changeFrequency: SiteUrlChangeFrequency;
-  /** Sitemap lastModified — ISO tarih veya "now". */
+  /** Sitemap lastModified — ISO tarih; bilinmiyorsa boş bırakılır (build tarihi yazılmaz). */
   lastModified?: string;
   group: "core" | "feature" | "solution" | "sector" | "blog" | "legal" | "seo";
   /** true ise sitemap ve indeksleme dışı (ör. placeholder sayfalar). */
@@ -42,7 +48,8 @@ export const subscriptionVerticalSlugs = Object.keys(
 const featureKeys = featuresOrder as FeatureKey[];
 const solutionKeys = solutionsOrder as SolutionKey[];
 
-const SEO_CONTENT_LAST_MODIFIED = "2026-06-02";
+/** Çekirdek sayfalar ve AI dosyaları (llms/ai.txt) için son içerik güncellemesi. */
+export const SEO_CONTENT_LAST_MODIFIED = "2026-12-17";
 
 function coreEntries(): SiteUrlEntry[] {
   return [
@@ -99,6 +106,42 @@ function coreEntries(): SiteUrlEntry[] {
       changeFrequency: "monthly",
       lastModified: SEO_CONTENT_LAST_MODIFIED,
       group: "seo",
+    },
+    {
+      path: routes.shopifySubscription,
+      title: shopifySubscriptionMeta.title,
+      description: shopifySubscriptionMeta.description,
+      priority: 0.9,
+      changeFrequency: "monthly",
+      lastModified: SEO_CONTENT_LAST_MODIFIED,
+      group: "seo",
+    },
+    {
+      path: routes.featuresHub,
+      title: featuresHubMeta.title,
+      description: featuresHubMeta.description,
+      priority: 0.85,
+      changeFrequency: "monthly",
+      lastModified: SEO_CONTENT_LAST_MODIFIED,
+      group: "feature",
+    },
+    {
+      path: routes.sectorsHub,
+      title: sectorsHubMeta.title,
+      description: sectorsHubMeta.description,
+      priority: 0.85,
+      changeFrequency: "monthly",
+      lastModified: SEO_CONTENT_LAST_MODIFIED,
+      group: "sector",
+    },
+    {
+      path: routes.about,
+      title: aboutPageMeta.title,
+      description: aboutPageMeta.description,
+      priority: 0.7,
+      changeFrequency: "monthly",
+      lastModified: SEO_CONTENT_LAST_MODIFIED,
+      group: "core",
     },
     {
       path: routes.privacy,

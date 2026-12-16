@@ -4,7 +4,10 @@
  */
 
 import { routes } from "@/config/routes";
-import { marketingPaymentIntegrationShortPhrase } from "@/config/marketing/copy";
+import {
+  marketingEcommerceIntegrationsSummary,
+  marketingSetupDurationPhrase,
+} from "@/config/marketing/copy";
 import {
   verticalAssetsByKey,
   type SubscriptionVerticalKey,
@@ -95,205 +98,205 @@ export const subscriptionVerticalsContent: Record<
     meta: {
       title: "Kahve abonelikleri — RELY Subs",
       description:
-        "Taze kavrum, esnek teslimat sıklığı ve otomatik tahsilat ile kahve markaları için abonelik altyapısı.",
+        "Kahve markaları için abonelik altyapısı: çekirdek ve öğütme seçeneklerine göre planlar, esnek teslimat sıklığı ve kayıtlı kartla otomatik tahsilat.",
     },
     hero: {
       eyebrow: "Sektör · Kahve",
-      title: "Kahve markaları için tekrarlayan gelir",
-      titleEmphasis: "tekrarlayan gelir",
+      title: "Kahve markaları için abonelik altyapısı",
+      titleEmphasis: "abonelik altyapısı",
       subtitle:
-        "Müşterileriniz favori çekirdeğini düzenli alsın; siz stok, kavrum partisi ve tahsilatı tek panelden yönetin.",
+        "Müşterileriniz sevdiği kahveyi seçtiği sıklıkta düzenli olarak alsın; siz planları, tahsilatı ve siparişleri tek panelden yönetin.",
       primaryCta,
       secondaryCta,
     },
     whyUsed: {
       problemLabel: "Neden abonelik?",
       problem:
-        "Kahve tüketimi günlük bir ritimdir. Tek seferlik siparişlerde müşteri her ay yeniden karar verir; stok bitince rakibe kayar.",
+        "Kahve her gün tüketilen bir ürün. Tek seferlik satışta müşteri kahvesi bittiğinde yeniden sipariş vermeyi unutabilir ya da o an başka bir markayı deneyebilir.",
       solutionLabel: "Neden mantıklı?",
       solution:
-        "Abonelik; taze kavrum garantisi, sabit fiyat ve esnek teslimatla abone değerini yükseltir. Operasyon tarafında da gelir ve sevkiyat öngörülebilir olur.",
+        "Abonelikte kahve, müşterinin tüketimine göre belirlenen aralıklarla kendiliğinden yola çıkar. Siz de önümüzdeki haftalarda kaç paket göndereceğinizi önceden bilir, kavurma ve stok planınızı buna göre yaparsınız.",
     },
     advantages: {
       intro: {
         eyebrow: "Avantajlar",
-        title: "Kahve aboneliğinin markanıza kazandırdıkları",
-        titleEmphasis: "kazandırdıkları",
+        title: "Kahve aboneliğinin markanıza katkısı",
+        titleEmphasis: "katkısı",
         description:
-          "Sıklık, paket ve kanal esnekliği kahve markalarının en çok ihtiyaç duyduğu üç alandır.",
+          "Kahvede aboneliği başarılı kılan üç şey var: doğru teslimat sıklığı, müşteriye uygun seçenekler ve planlı üretim.",
       },
       items: [
         {
           id: "coffee-adv-1",
           icon: "workflow",
-          title: "Esnek teslimat sıklığı",
+          title: "Tüketime uygun teslimat sıklığı",
           description:
-            "Haftalık, iki haftada bir veya aylık planlar; müşteri portalından erteleme ve adres güncelleme.",
+            "Haftalık, iki haftada bir ya da aylık planlar sunun. Müşteri tükettiği kadar kahve alır, elinde fazla paket birikmez.",
         },
         {
           id: "coffee-adv-2",
           icon: "layers",
-          title: "Çekirdek & öğütme paketleri",
+          title: "Çekirdek, öğütme ve gramaj seçenekleri",
           description:
-            "250 g, 1 kg veya demleme seti gibi hazır paketlerle ortalama sepet tutarını artırın; mağaza kataloğunuzla senkron stok.",
+            "Mağazanızdaki ürün varyantlarını abonelik planlarına bağlayın; çekirdek, filtre veya espresso öğütme tercihleri aynı ürün altında sunulsun.",
         },
         {
           id: "coffee-adv-3",
           icon: "gauge",
-          title: "Öngörülebilir kavrum partisi",
+          title: "Planlı kavurma ve stok",
           description:
-            "Aktif abone sayısına göre üretim planlayın; fire ve stok fazlasını azaltın.",
+            "Aktif abonelikler ve sonraki gönderim tarihleri, hangi hafta ne kadar kahve hazırlamanız gerektiğini önceden gösterir.",
         },
       ],
     },
     whyRely: {
       intro: {
         eyebrow: "Neden RELY",
-        title: "Kahve aboneliği için doğru altyapı",
-        titleEmphasis: "doğru altyapı",
+        title: "Kahve aboneliğini RELY ile yönetin",
+        titleEmphasis: "RELY ile",
         description:
-          `RELY; ödeme kurtarma, müşteri portalı ve ${marketingPaymentIntegrationShortPhrase} ile Türkiye’deki kahve markalarına göre tasarlandı.`,
+          "Mevcut mağazanızı değiştirmeden abonelik satışı yapın; tahsilat kendi sanal POS hesabınız üzerinden ilerler.",
       },
       items: [
         {
           id: "coffee-rely-1",
           icon: "shield",
-          title: "Başarısız ödeme kurtarma",
+          title: "Başarısız ödeme takibi",
           description:
-            "Kart yenileme ve otomatik yeniden deneme ile abonelik iptalini geciktirmeden geliri koruyun.",
+            "Ödeme alınamadığında sistem tahsilatı yeniden dener ve müşteriye kart güncelleme bağlantısı gönderir; sorunlu ödemeler tek ekrandan izlenir.",
         },
         {
           id: "coffee-rely-2",
           icon: "globe",
-          title: "Müşteri portalı",
+          title: "Kendi alan adınızda abonelik sitesi",
           description:
-            "Kendi domaininizde abonelik yönetim ekranı; müşteriler teslimat ve planlarını destek olmadan günceller.",
+            "Abonelik sayfaları logonuz, renkleriniz ve yazı tipinizle kendi alan adınızda yayınlanır.",
         },
         {
           id: "coffee-rely-3",
-          icon: "sparkles",
-          title: "Operasyon tek panelde",
+          icon: "workflow",
+          title: "Siparişler mağazanıza aktarılır",
           description:
-            "Abonelik, fatura ve müşteri geçmişi ayrı tablolarda değil; ekip aynı gerçeğe bakar.",
+            "Her başarılı yenilemede sipariş otomatik oluşturulur ve e-ticaret panelinize iletilir; kargo ve hazırlık süreciniz değişmez.",
         },
       ],
     },
     faq: {
-      title: "Kahve aboneliği hakkında sık sorulanlar",
+      title: "Sıkça Sorulan Sorular",
       items: [
         {
           id: "coffee-faq-1",
-          question: "Müşteri teslimatı erteleyebilir mi?",
+          question: "Müşteri aboneliğine ara verebilir mi?",
           answer:
-            "Evet. Müşteri portalında bir sonraki sevkiyatı erteleyebilir veya sıklığı değiştirebilir; operasyon ekibi panelden de müdahale edebilir.",
+            "Evet. Abonelik iptal edilmek yerine duraklatılabilir; duraklatılan abonelikte ödeme alınmaz ve gönderim yapılmaz. Duraklatma ve iptal koşullarını markanızın politikasına göre belirlersiniz.",
         },
         {
           id: "coffee-faq-2",
           question: "Farklı çekirdek ve öğütme seçenekleri sunulabilir mi?",
           answer:
-            "Abonelik planlarına ürün varyantları ve paketler bağlanır. E-ticaret kataloğunuzla eşleşen ürünler kullanılır.",
+            "Evet. Bir ürüne birden fazla plan tanımlanabilir ve her plan belirli varyantlarla sınırlandırılabilir. Böylece örneğin çekirdek ve filtre öğütme seçeneklerini ayrı ayrı aboneliğe açabilirsiniz.",
         },
         {
           id: "coffee-faq-3",
-          question: "İlk sipariş indirimi veya hediye çeki verilebilir mi?",
+          question: "İlk siparişe özel indirim verebilir miyim?",
           answer:
-            "Hediye çeki ve kampanya kodları abonelik sitesinde ve ödeme akışında desteklenir; ilk kutu denemesi için yaygın bir kurgudur.",
+            "Evet. Hediye çeklerinde “sadece ilk sipariş” ve “sadece abonelik” kurallarını kullanarak yeni abonelere özel indirim tanımlayabilir, kullanım limiti ve geçerlilik tarihi belirleyebilirsiniz.",
         },
         {
           id: "coffee-faq-4",
           question: "Kurulum ne kadar sürer?",
           answer:
-            "Mağaza entegrasyonu ve ödeme sağlayıcı bağlantısıyla çoğu kahve markası birkaç iş günü içinde canlıya alınabilir; ekibimiz kurulumda eşlik eder.",
+            marketingSetupDurationPhrase,
         },
       ],
     },
   },
-
   beauty: {
     key: "beauty",
     href: routes.subscriptions.beauty,
     meta: {
       title: "Güzellik & cilt bakımı abonelikleri — RELY Subs",
       description:
-        "Güzellik kutusu, kişiselleştirme ve düzenli bakım rutini için abonelik altyapısı.",
+        "Güzellik ve cilt bakımı markaları için abonelik altyapısı: rutin ürünlerde düzenli teslimat, abonelik kutuları ve ilk siparişe özel kampanyalar.",
     },
     hero: {
-      eyebrow: "Sektör · Güzellik",
-      title: "Güzellik markalarında sadakat kutusu",
-      titleEmphasis: "sadakat kutusu",
+      eyebrow: "Sektör · Güzellik & cilt bakımı",
+      title: "Cilt bakımı rutinini aboneliğe taşıyın",
+      titleEmphasis: "aboneliğe taşıyın",
       subtitle:
-        "Düzenli teslimat, üyelik katmanları ve promosyonlarla cilt bakımı rutinini aboneliğe taşıyın.",
+        "Düzenli kullanılan bakım ürünlerinde ve aylık güzellik kutularında planları, tahsilatı ve siparişleri tek panelden yönetin.",
       primaryCta,
       secondaryCta,
     },
     whyUsed: {
       problemLabel: "Neden abonelik?",
       problem:
-        "Güzellik alışverişi keşif ve tekrar satın alma kararı gerektirir; müşteri doğru ürünü bulana kadar markadan uzaklaşabilir.",
+        "Cilt bakımı ürünleri düzenli kullanıldığında anlam kazanır. Ürün bittiğinde yeniden sipariş vermeyen müşteri rutini bırakabilir ya da başka bir markaya geçebilir.",
       solutionLabel: "Neden mantıklı?",
       solution:
-        "Abonelik kutusu; rutin oluşturur, abone başına geliri artırır ve stok eritme (ürün rotasyonu) için kontrollü bir kanal sunar.",
+        "Abonelik, ürünü müşterinin kullanım süresine göre yeniden gönderir. Aylık kutular ise yeni ürünlerinizi abonelere tanıtmak için düzenli bir kanal sunar.",
     },
     advantages: {
       intro: {
         eyebrow: "Avantajlar",
         title: "Güzellik markalarında aboneliğin avantajları",
         titleEmphasis: "avantajları",
-        description: "Kişiselleştirme ve promosyon, güzellik markalarının fark yarattığı iki alandır.",
+        description:
+          "Rutin ürünler, kutu konsepti ve kampanyalar bu kategoride aboneliği güçlendirir.",
       },
       items: [
         {
           id: "beauty-adv-1",
           icon: "sparkles",
-          title: "Kutu & üyelik katmanları",
+          title: "Farklı seviyelerde kutular",
           description:
-            "Temel, premium veya sezonluk kutular; farklı fiyat noktalarında aynı altyapı.",
+            "Temel ve premium kutuları ayrı paketler olarak tanımlayın; her biri için farklı sıklık ve indirim belirleyin.",
         },
         {
           id: "beauty-adv-2",
           icon: "layers",
-          title: "Çapraz satış ve numune",
+          title: "Rutin setleri",
           description:
-            "Paket içi mini ürünlerle tam boy ürüne geçiş; abonelik kanalı deneme maliyetini düşürür.",
+            "Temizleyici, serum ve nemlendirici gibi birlikte kullanılan ürünleri adetleriyle birlikte tek pakette sunun.",
         },
         {
           id: "beauty-adv-3",
           icon: "gauge",
-          title: "Stok rotasyonu kontrolü",
+          title: "Kullanım süresine uygun sıklık",
           description:
-            "Belirli dönemlerde kutu içeriğini planlayarak son kullanma ve fazla stok riskini yönetin.",
+            "30, 60 veya 90 günlük planlarla ürün bitmek üzereyken yenisi yola çıksın.",
         },
       ],
     },
     whyRely: {
       intro: {
         eyebrow: "Neden RELY",
-        title: "Güzellik aboneliği için RELY’i tercih edin",
-        titleEmphasis: "tercih edin",
+        title: "Güzellik aboneliği için RELY",
+        titleEmphasis: "için RELY",
         description:
-          "Bildirimler, müşteri portalı ve ödeme kurtarma; yüksek abone kaybı riski olan güzellik markalarında kritiktir.",
+          "Kampanyalar, bildirimler ve ödeme takibi aynı altyapıda çalışır.",
       },
       items: [
         {
           id: "beauty-rely-1",
           icon: "workflow",
-          title: "Duraklatma ve kolay iptal",
+          title: "Açık duraklatma ve iptal kuralları",
           description:
-            "Şeffaf iptal politikası güven oluşturur; sistem kurallarınızla uyumlu duraklatma seçenekleri sunar.",
+            "Aboneliğe ara verme ve iptal koşullarını markanızın politikasına göre belirleyin; net kurallar müşteriye güven verir.",
         },
         {
           id: "beauty-rely-2",
           icon: "globe",
-          title: "Müşteri portalı",
+          title: "Kendi alan adınızda abonelik sitesi",
           description:
-            "Mevcut mağaza temanızdan kopmadan, kendi domaininizde abonelik satışı ve müşteri hesabı.",
+            "Abonelik sayfaları logonuz, renkleriniz ve yazı tipinizle kendi alan adınızda yayınlanır.",
         },
         {
           id: "beauty-rely-3",
           icon: "shield",
-          title: "Tahsilat güvenilirliği",
+          title: "Başarısız ödeme takibi",
           description:
-            "Başarısız ödemelerde otomatik yeniden deneme; kutunun yolda kalmaması için operasyon uyarıları.",
+            "Ödeme alınamadığında sistem tahsilatı yeniden dener ve müşteriye kart güncelleme bağlantısı gönderir; sorunlu ödemeler tek ekrandan izlenir.",
         },
       ],
     },
@@ -302,117 +305,117 @@ export const subscriptionVerticalsContent: Record<
       items: [
         {
           id: "beauty-faq-1",
-          question: "Müşteri kutusunu kişiselleştirebilir mi?",
+          question: "Müşteri farklı ürün seçenekleri arasından seçim yapabilir mi?",
           answer:
-            "Plan ve paket kurgunuza bağlı olarak varyant seçimi ve kutu içeriği müşteri portalında sunulabilir.",
+            "Evet. Planlar ürün varyantlarıyla sınırlandırılabilir; müşteri aboneliği başlatırken sunduğunuz seçeneklerden birini seçer.",
         },
         {
           id: "beauty-faq-2",
-          question: "İade ve iptal politikası nasıl yönetilir?",
+          question: "İptal ve duraklatma nasıl yönetilir?",
           answer:
-            "İptal, duraklatma ve iade kuralları panelden tanımlanır; müşteri portalı aynı kuralları gösterir.",
+            "Abonelikler panelden duraklatılabilir veya iptal edilebilir. Duraklatılan abonelikte ödeme alınmaz ve gönderim yapılmaz; iptal durumunda müşteriye otomatik bildirim gönderilebilir.",
         },
         {
           id: "beauty-faq-3",
           question: "Mevcut e-ticaret mağazamla çalışır mı?",
           answer:
-            "Evet. Ürün ve sipariş senkronu kullandığınız altyapıyla desteklenir; abonelik olayları mağaza panelinize yansır.",
+            `${marketingEcommerceIntegrationsSummary} Abonelik siparişleri mağaza panelinize iletilir.`,
         },
         {
           id: "beauty-faq-4",
-          question: "Kampanya ve temsilci kodları kullanılabilir mi?",
+          question: "Kampanya ve iş birliği kodları kullanılabilir mi?",
           answer:
-            "Hediye çeki ve indirim kodları abonelik başlangıcında uygulanabilir; kanal bazlı performansı takip edebilirsiniz.",
+            "Evet. Hediye çekleriyle sabit tutarlı veya yüzdesel indirim kodları oluşturabilir, her kod için kullanım limiti ve geçerlilik tarihi belirleyebilirsiniz.",
         },
       ],
     },
   },
-
   supplements: {
     key: "supplements",
     href: routes.subscriptions.supplements,
     meta: {
       title: "Takviye & vitamin abonelikleri — RELY Subs",
       description:
-        "Düzenli kullanım ritmi, yüksek yenileme ve uyumlu iptal politikaları ile takviye abonelikleri.",
+        "Vitamin ve takviye markaları için abonelik altyapısı: kullanım süresine uygun planlar, ön ödemeli seçenekler ve otomatik yenileme.",
     },
     hero: {
-      eyebrow: "Sektör · Takviye",
-      title: "Takviyede düzenli kullanım aboneliği",
-      titleEmphasis: "aboneliği",
+      eyebrow: "Sektör · Takviye & vitamin",
+      title: "Takviyede düzenli kullanımı aboneliğe bağlayın",
+      titleEmphasis: "aboneliğe bağlayın",
       subtitle:
-        "Müşterileriniz programa sadık kalsın; siz yenileme, stok ve regülasyon dostu iletişimi tek akışta yönetin.",
+        "Müşterileriniz ürün bitmeden yenisini alsın; siz yenilemeleri, tahsilatı ve siparişleri tek akışta yönetin.",
       primaryCta,
       secondaryCta,
     },
     whyUsed: {
       problemLabel: "Neden abonelik?",
       problem:
-        "Takviye etkisi düzenli kullanımla gelir; tek seferlik alımda müşteri stoğu bitince yenilemeyi unutur.",
+        "Takviyeler düzenli kullanım için tasarlanır. Kutu bittiğinde yeniden sipariş vermeyi unutan müşteri kullanıma ara verir.",
       solutionLabel: "Neden mantıklı?",
       solution:
-        "Abonelik; kullanım alışkanlığını destekler, abone kaybını düşürür ve 60–90 günlük yenileme döngüsünü otomatikleştirir.",
+        "Abonelikte yenileme ürünün kullanım süresine göre planlanır ve ödeme otomatik alınır. Müşteri kullanıma ara vermez, siz de gelecek dönemin siparişlerini önceden görürsünüz.",
     },
     advantages: {
       intro: {
         eyebrow: "Avantajlar",
         title: "Takviye markalarında aboneliğin avantajları",
         titleEmphasis: "avantajları",
-        description: "Yüksek abone değeri ve düşük destek yükü, bu kategoride aboneliği öne çıkarır.",
+        description:
+          "Kullanım süresi belli ürünlerde abonelik kurgusu net ve planlanabilir olur.",
       },
       items: [
         {
           id: "supp-adv-1",
           icon: "gauge",
-          title: "Yüksek yenileme oranı",
+          title: "Yenileme öncesi hatırlatma",
           description:
-            "Otomatik tahsilat ve hatırlatma ile program bitmeden yeni kutu yola çıkar.",
+            "Ödeme tarihinden önce müşteriye otomatik hatırlatma gider; yenileme sürpriz olmaz.",
         },
         {
           id: "supp-adv-2",
           icon: "layers",
-          title: "Paket ve aile paketleri",
+          title: "Birlikte kullanılan ürünler",
           description:
-            "Çoklu ürün paketleriyle sepet ortalamasını artırın; tek abonelikte birden fazla ürün.",
+            "Birlikte tercih edilen ürünleri tek pakette sunarak müşterinin ihtiyacını tek abonelikle karşılayın.",
         },
         {
           id: "supp-adv-3",
           icon: "workflow",
-          title: "Sıklık seçenekleri",
+          title: "Ön ödemeli planlar",
           description:
-            "30, 60 veya 90 günlük planlar; müşteri ihtiyacına göre portaldan güncelleme.",
+            "Üç veya altı aylık ödemeyi peşin alıp ürünü her ay gönderin; müşteri indirimden, siz öngörülebilir nakitten yararlanırsınız.",
         },
       ],
     },
     whyRely: {
       intro: {
         eyebrow: "Neden RELY",
-        title: "Takviye için doğru abonelik altyapısı",
-        titleEmphasis: "abonelik altyapısı",
+        title: "Takviye aboneliği için RELY",
+        titleEmphasis: "için RELY",
         description:
-          "Ödeme kurtarma ve şeffaf müşteri hesabı, takviye markalarının regülasyon ve güven beklentilerine uyumludur.",
+          "Düzenli tahsilat, açık bilgilendirme ve kolay yönetim aynı panelde.",
       },
       items: [
         {
           id: "supp-rely-1",
           icon: "shield",
-          title: "Güvenilir tahsilat",
+          title: "Otomatik tahsilat",
           description:
-            "Kayıtlı kart ile otomatik tahsilat; başarısız çekimlerde otomatik yeniden deneme.",
+            "Kayıtlı kart üzerinden her dönemde otomatik tahsilat; başarısız ödemelerde yeniden deneme ve kart güncelleme bağlantısı.",
         },
         {
           id: "supp-rely-2",
           icon: "globe",
-          title: "Bilgilendirme ve portal",
+          title: "Açık bilgilendirme",
           description:
-            "Sonraki teslimat, fatura ve iptal tek yerde; destek taleplerini azaltır.",
+            "Yenileme hatırlatması, ödeme ve iptal bildirimleri e-posta ve SMS ile otomatik gönderilir; şablonları markanızın diliyle düzenlersiniz.",
         },
         {
           id: "supp-rely-3",
           icon: "sparkles",
-          title: "Gelir görünürlüğü",
+          title: "Abonelik geçmişi",
           description:
-            "Aylık tekrarlayan gelir, aktif abone ve abone kaybı metrikleri operasyon ve pazarlama için aynı kaynaktan alınabilir.",
+            "Her aboneliğin sonraki ödeme ve gönderim tarihi ile tüm hareketleri tek ekranda görünür; destek ekibiniz sorulara hızlı yanıt verir.",
         },
       ],
     },
@@ -421,115 +424,117 @@ export const subscriptionVerticalsContent: Record<
       items: [
         {
           id: "supp-faq-1",
-          question: "60 ve 90 günlük planlar destekleniyor mu?",
-          answer: "Evet. Plan sıklığı markanızın kullanım önerisine göre tanımlanır ve müşteri portalında görünür.",
+          question: "60 ve 90 günlük planlar oluşturabilir miyim?",
+          answer:
+            "Evet. Sıklık gün, hafta, ay veya yıl bazında tanımlanır; 60 ya da 90 günlük planları ürünün kullanım süresine göre kurabilirsiniz.",
         },
         {
           id: "supp-faq-2",
-          question: "Abonelik iptali nasıl işler?",
+          question: "Abonelik belirli bir süre sonra kendiliğinden bitebilir mi?",
           answer:
-            "İptal kuralları sizin politikalarınıza göre ayarlanır; müşteri portaldan iptal edebilir veya destek üzerinden işlem yapabilir.",
+            "Evet. Plana dönem sınırı ekleyebilirsiniz; örneğin üç dönemlik bir kullanım programı tamamlandığında abonelik otomatik olarak sona erer.",
         },
         {
           id: "supp-faq-3",
-          question: "Birden fazla ürün tek abonelikte olabilir mi?",
-          answer: "Paket tanımlarıyla aynı abonelikte birden fazla ürün sunulabilir.",
+          question: "Birden fazla ürün tek abonelikte sunulabilir mi?",
+          answer:
+            "Evet. Paketlerle birden fazla ürünü adetleriyle birlikte tek teklif altında aboneliğe açabilirsiniz.",
         },
         {
           id: "supp-faq-4",
-          question: "Ödeme başarısız olursa ne olur?",
+          question: "Ödeme alınamazsa ne olur?",
           answer:
-            "Ödeme kurtarma akışı devreye girer; müşteriye bildirim gider ve yapılandırılmış yeniden deneme yapılır.",
+            "Sistem ödemeyi yeniden dener ve müşteriye kart güncelleme bağlantısı içeren bir bildirim gönderir. Böylece abonelik, kart sorunu yüzünden sessizce sona ermez.",
         },
       ],
     },
   },
-
   petFood: {
     key: "petFood",
     href: routes.subscriptions.petFood,
     meta: {
       title: "Pet maması & bakım abonelikleri — RELY Subs",
       description:
-        "Mama, ödül ve sarf malzemelerinde otomatik teslimat ve müşteri portalı.",
+        "Mama ve evcil hayvan ürünleri için abonelik altyapısı: düzenli mama teslimatı, paket seçenekleri ve otomatik tahsilat.",
     },
     hero: {
-      eyebrow: "Sektör · Pet",
-      title: "Pet sahipleri için otomatik mama teslimatı",
-      titleEmphasis: "otomatik mama teslimatı",
+      eyebrow: "Sektör · Pet maması & bakım",
+      title: "Evcil hayvan ürünlerinde düzenli teslimat",
+      titleEmphasis: "düzenli teslimat",
       subtitle:
-        "Mama bitmeden kutu kapıda; ağırlık ve yaşam evresine göre planlar, tahsilat ve lojistik öngörülebilir.",
+        "Mama, ödül maması ve kum gibi sürekli ihtiyaçları abonelikle düzenli gönderin; tahsilat ve sipariş akışı otomatik ilerlesin.",
       primaryCta,
       secondaryCta,
     },
     whyUsed: {
       problemLabel: "Neden abonelik?",
       problem:
-        "Pet sahipleri mama stoğunu takip etmek istemez; gecikme pet beslenmesini doğrudan etkiler ve marka güvenini zedeler.",
+        "Evcil hayvan sahipleri mamanın bitmesini istemez ama stoğu takip etmek de zahmetlidir. Son dakika siparişlerinde müşteri en hızlı teslim eden satıcıya yönelebilir.",
       solutionLabel: "Neden mantıklı?",
       solution:
-        "Abonelik; ‘bir daha unutma’ vaadiyle en yüksek abone tutma oranına sahip kategorilerden biridir; müşteri edinme maliyeti hızla geri döner.",
+        "Abonelikte mama, tüketime göre belirlenen aralıklarla gönderilir. Müşteri sipariş vermeyi düşünmez; siz de ağır ve hacimli ürünlerin sevkiyatını önceden planlarsınız.",
     },
     advantages: {
       intro: {
         eyebrow: "Avantajlar",
         title: "Pet markalarında aboneliğin avantajları",
         titleEmphasis: "avantajları",
-        description: "Doğru miktarda, doğru zamanda teslimat pet kategorisinin temel beklentisidir.",
+        description:
+          "Sürekli tüketilen ve hacimli ürünlerde düzenli teslimat hem müşteriye hem operasyona kolaylık sağlar.",
       },
       items: [
         {
           id: "pet-adv-1",
           icon: "workflow",
-          title: "Ağırlık & yaşam evresi planları",
+          title: "Ürüne göre sıklık",
           description:
-            "Yavru, yetişkin ve yaşlı pet için farklı paketler; portaldan geçiş kolaylığı.",
+            "Ambalaj büyüklüğüne ve tüketime göre iki haftalık, aylık veya daha uzun aralıklı planlar tanımlayın.",
         },
         {
           id: "pet-adv-2",
           icon: "layers",
-          title: "Mama + ödül + sarf",
+          title: "Mama, ödül ve kum bir arada",
           description:
-            "Tek abonelikte mama, ödül maması ve kum/tuvalet ürünü kombinasyonları.",
+            "Birlikte alınan ürünleri tek pakette sunun; müşteri tek abonelikle tüm ihtiyacını karşılasın.",
         },
         {
           id: "pet-adv-3",
           icon: "gauge",
-          title: "Uzun ömürlü abone değeri",
+          title: "Planlı sevkiyat",
           description:
-            "Pet yaşam döngüsü boyunca abonelik; segment değişiminde plan yükseltme.",
+            "Sonraki gönderim tarihleri önceden görünür; depo ve kargo planını haftalık hacme göre yaparsınız.",
         },
       ],
     },
     whyRely: {
       intro: {
         eyebrow: "Neden RELY",
-        title: "Pet aboneliği için RELY altyapısı",
-        titleEmphasis: "RELY altyapısı",
+        title: "Pet aboneliği için RELY",
+        titleEmphasis: "için RELY",
         description:
-          "Yüksek sipariş hacmi ve düşük hata toleransı; otomasyon ve ödeme güvenilirliği şarttır.",
+          "Sık tekrarlanan siparişlerde tahsilatın ve sipariş akışının sorunsuz çalışması gerekir.",
       },
       items: [
         {
           id: "pet-rely-1",
           icon: "shield",
-          title: "Kesintisiz tahsilat",
+          title: "Başarısız ödeme takibi",
           description:
-            "Mama bitiminden önce başarılı ödeme; yeniden deneme ile boş stok dönemini önleyin.",
+            "Ödeme alınamadığında sistem tahsilatı yeniden dener ve müşteriye kart güncelleme bağlantısı gönderir; sorunlu ödemeler tek ekrandan izlenir.",
         },
         {
           id: "pet-rely-2",
           icon: "globe",
-          title: "Müşteri portalı",
+          title: "Adres güncellemesi",
           description:
-            "Adres, pet profili ve teslimat tarihi müşteri tarafından güncellenir; destek yükü azalır.",
+            "Teslimat adresi değişiklikleri bir sonraki siparişe otomatik olarak uygulanır.",
         },
         {
           id: "pet-rely-3",
           icon: "workflow",
-          title: "Operasyon uyarıları",
+          title: "Duraklatma seçeneği",
           description:
-            "Başarısız ödeme ve erteleme talepleri panelde görünür; ekip proaktif hareket eder.",
+            "Müşteri bir süre mama almayacaksa abonelik iptal yerine duraklatılabilir; bu sürede ödeme alınmaz, gönderim yapılmaz.",
         },
       ],
     },
@@ -538,113 +543,117 @@ export const subscriptionVerticalsContent: Record<
       items: [
         {
           id: "pet-faq-1",
-          question: "Farklı pet türleri için ayrı plan olur mu?",
-          answer: "Köpek, kedi veya diğer türler için ayrı plan ve ürün setleri tanımlanabilir.",
+          question: "Kedi ve köpek ürünleri için ayrı planlar olabilir mi?",
+          answer:
+            "Evet. Her ürün için ayrı planlar tanımlayabilir, planları ambalaj büyüklüğü gibi belirli varyantlarla sınırlandırabilirsiniz.",
         },
         {
           id: "pet-faq-2",
-          question: "Müşteri teslimatı erteleyebilir mi?",
-          answer: "Evet. Tatil veya stok fazlası durumunda portaldan erteleme desteklenir.",
+          question: "Müşteri aboneliğine ara verebilir mi?",
+          answer:
+            "Evet. Abonelik iptal edilmek yerine duraklatılabilir; duraklatılan abonelikte ödeme alınmaz ve gönderim yapılmaz. Duraklatma ve iptal koşullarını markanızın politikasına göre belirlersiniz.",
         },
         {
           id: "pet-faq-3",
-          question: "Ağırlık değişince paket güncellenir mi?",
-          answer: "Müşteri veya destek panelden bir üst pakete geçebilir; fiyat farkı sonraki dönemde yansır.",
+          question: "Teslimat adresi değişirse ne olur?",
+          answer:
+            "Adres güncellemesi bir sonraki siparişe uygulanır; abonelik aynı plan ve sıklıkla devam eder.",
         },
         {
           id: "pet-faq-4",
-          question: "Tek seferlik ürünlerle birlikte çalışır mı?",
-          answer: "Abonelik kanalı mağaza kataloğunuzla entegre; tek seferlik ve abonelik ürünleri bir arada yönetilir.",
+          question: "Tek seferlik satışlarım etkilenir mi?",
+          answer:
+            "Hayır. Tek seferlik satışlarınız mağazanızda olduğu gibi devam eder; aynı ürünü ayrıca abonelik seçeneğiyle sunarsınız.",
         },
       ],
     },
   },
-
   mealKits: {
     key: "mealKits",
     href: routes.subscriptions.mealKits,
     meta: {
       title: "Yemek kiti ve gıda abonelikleri — RELY Subs",
       description:
-        "Haftalık menü, esnek teslimat penceresi ve öngörülebilir lojistik için abonelik altyapısı.",
+        "Yemek kiti ve hazır gıda markaları için abonelik altyapısı: haftalık planlar, menü paketleri ve öngörülebilir sipariş hacmi.",
     },
     hero: {
-      eyebrow: "Sektör · Gıda ve yemek kiti",
-      title: "Haftalık menü için abonelik modeli",
-      titleEmphasis: "abonelik modeli",
+      eyebrow: "Sektör · Yemek kiti",
+      title: "Yemek kitlerinde haftalık abonelik",
+      titleEmphasis: "haftalık abonelik",
       subtitle:
-        "Müşteri menüsünü seçsin, siz üretim ve sevkiyatı abone sayısına göre planlayın.",
+        "Haftalık kutularınızı abonelikle satın; gelecek haftanın sipariş hacmini önceden görerek üretim ve sevkiyatı planlayın.",
       primaryCta,
       secondaryCta,
     },
     whyUsed: {
       problemLabel: "Neden abonelik?",
       problem:
-        "Yemek kiti ve taze gıda tedarikinde son kullanma ve lojistik penceresi kritiktir; düzensiz sipariş fireyi artırır.",
+        "Taze ürünlerle çalışan yemek kiti markalarında düzensiz sipariş, malzeme planlamasını zorlaştırır ve fireyi artırır.",
       solutionLabel: "Neden mantıklı?",
       solution:
-        "Haftalık veya iki haftalık abonelik; üretim hacmini sabitler, israfı düşürür ve müşteriye rutin kolaylığı sunar.",
+        "Haftalık veya iki haftalık abonelik, sipariş hacmini öngörülebilir kılar. Müşteri her hafta sipariş vermeyi düşünmez; siz de malzeme alımını aktif abone sayısına göre yaparsınız.",
     },
     advantages: {
       intro: {
         eyebrow: "Avantajlar",
         title: "Yemek kiti markalarında aboneliğin avantajları",
         titleEmphasis: "avantajları",
-        description: "Kesim tarihi ve teslimat penceresi bu kategorinin operasyonel omurgasıdır.",
+        description:
+          "Taze ürünlerle çalışırken aboneliğin en büyük katkısı planlamadır.",
       },
       items: [
         {
-          id: "food-adv-1",
+          id: "meal-adv-1",
           icon: "gauge",
           title: "Öngörülebilir üretim",
           description:
-            "Aktif abonelere göre haftalık üretim planı; ham madde tedarikini optimize edin.",
+            "Aktif abonelikler ve sonraki gönderim tarihleri, haftalık malzeme ihtiyacını önceden gösterir.",
         },
         {
-          id: "food-adv-2",
+          id: "meal-adv-2",
           icon: "workflow",
-          title: "Teslimat penceresi",
+          title: "Kişi sayısına göre seçenek",
           description:
-            "Bölge ve gün seçimi; müşteri portalinde son teslimat tarihine kadar değişiklik.",
+            "İki ve dört kişilik kutuları ürün varyantı olarak tanımlayıp her biri için ayrı plan sunun.",
         },
         {
-          id: "food-adv-3",
+          id: "meal-adv-3",
           icon: "layers",
-          title: "Menü rotasyonu",
+          title: "Farklı menü paketleri",
           description:
-            "Haftalık menü paketleri; vegan, aile veya kalori hedefli planlar.",
+            "Vejetaryen, aile veya pratik menüler gibi farklı kutuları ayrı paketler olarak aboneliğe açın.",
         },
       ],
     },
     whyRely: {
       intro: {
         eyebrow: "Neden RELY",
-        title: "Yemek kiti için neden RELY?",
-        titleEmphasis: "neden RELY?",
+        title: "Yemek kiti için RELY",
+        titleEmphasis: "için RELY",
         description:
-          "Yüksek operasyon temposu olan gıda markaları için bildirim, erteleme ve tahsilat otomasyonu hayati önem taşır.",
+          "Yoğun haftalık operasyonda tahsilat, bildirim ve sipariş akışı otomatik ilerler.",
       },
       items: [
         {
-          id: "food-rely-1",
+          id: "meal-rely-1",
           icon: "workflow",
-          title: "Kesim tarihi öncesi değişiklik",
+          title: "Otomatik sipariş oluşturma",
           description:
-            "Müşteri kesimden önce menü veya teslimatı günceller; panelde son değişiklik listesi.",
+            "Başarılı tahsilatta sipariş otomatik oluşur ve mağaza panelinize aktarılır; ekibiniz siparişleri tek tek girmez.",
         },
         {
-          id: "food-rely-2",
+          id: "meal-rely-2",
           icon: "shield",
-          title: "Ödeme ve iptal kuralları",
+          title: "Ödeme öncesi hatırlatma",
           description:
-            "Kesim sonrası ücret politikaları net tanımlanır; hem müşteri hem operasyon aynı kurala bakar.",
+            "Yenileme tarihinden önce müşteriye otomatik bildirim gider; müşteri ödemeden önceden haberdar olur.",
         },
         {
-          id: "food-rely-3",
+          id: "meal-rely-3",
           icon: "globe",
-          title: "Doğrudan abonelik satışı",
+          title: "Kendi sitenizde doğrudan satış",
           description:
-            "Kendi sitenizde abonelik; pazar yeri komisyonu olmadan doğrudan müşteri ilişkisi.",
+            "Abonelik satışı kendi alan adınızdaki sitede yapılır; müşteri ilişkisi sizde kalır.",
         },
       ],
     },
@@ -652,92 +661,96 @@ export const subscriptionVerticalsContent: Record<
       title: "Sıkça Sorulan Sorular",
       items: [
         {
-          id: "food-faq-1",
-          question: "Haftalık menü değişimleri nasıl yönetilir?",
-          answer: "Her dönem için plan ve ürün seti güncellenir; aktif aboneler bir sonraki kesimde yeni menüyü alır.",
+          id: "meal-faq-1",
+          question: "Haftalık menü değişikliklerini nasıl yönetirim?",
+          answer:
+            "Menüyü kutu ürününün içeriği olarak yönetebilir ya da farklı menüleri ayrı paketler olarak sunabilirsiniz. Size uygun kurguyu kurulum sırasında birlikte netleştiririz.",
         },
         {
-          id: "food-faq-2",
-          question: "Teslimat günü değiştirilebilir mi?",
-          answer: "Kesim tarihinden önce portal veya destek üzerinden teslimat penceresi güncellenebilir.",
+          id: "meal-faq-2",
+          question: "Müşteri aboneliğine ara verebilir mi?",
+          answer:
+            "Evet. Abonelik iptal edilmek yerine duraklatılabilir; duraklatılan abonelikte ödeme alınmaz ve gönderim yapılmaz. Duraklatma ve iptal koşullarını markanızın politikasına göre belirlersiniz.",
         },
         {
-          id: "food-faq-3",
-          question: "Bölgesel teslimat kısıtları desteklenir mi?",
-          answer: "Planlar bölge veya posta kodu kurallarına bağlanabilir; uygun olmayan adreslerde kayıt engellenir.",
+          id: "meal-faq-3",
+          question: "İlk kutuya indirim verebilir miyim?",
+          answer:
+            "Evet. Hediye çeklerinde “sadece ilk sipariş” kuralıyla ilk kutuya özel indirim tanımlayabilirsiniz. Dinamik planlarla ilk dönemlerde farklı indirim oranı da uygulayabilirsiniz.",
         },
         {
-          id: "food-faq-4",
-          question: "İlk hafta indirimli deneme yapılabilir mi?",
-          answer: "Hediye çeki veya ilk kutu indirimi abonelik sitesinde tanımlanabilir.",
+          id: "meal-faq-4",
+          question: "Kurulum ne kadar sürer?",
+          answer:
+            marketingSetupDurationPhrase,
         },
       ],
     },
   },
-
   wellness: {
     key: "wellness",
     href: routes.subscriptions.wellness,
     meta: {
       title: "Wellness abonelikleri — RELY Subs",
       description:
-        "Düzenli kullanım rutini, kişisel bakım ve wellness ürünleri için abonelik altyapısı.",
+        "Wellness ve kişisel bakım markaları için abonelik altyapısı: rutin setleri, süreli programlar ve esnek planlar.",
     },
     hero: {
       eyebrow: "Sektör · Wellness",
-      title: "Wellness markalarında düzenli rutin",
+      title: "Wellness ürünlerinde düzenli rutin",
       titleEmphasis: "düzenli rutin",
       subtitle:
-        "Protein, kişisel bakım veya mindfulness ürünlerinde abonelik; müşteri alışkanlığını ve marka sadakatini güçlendirir.",
+        "Bitki çayından kişisel bakıma, düzenli kullanılan ürünleri abonelikle sunun; müşterinizin rutini kesintiye uğramasın.",
       primaryCta,
       secondaryCta,
     },
     whyUsed: {
       problemLabel: "Neden abonelik?",
       problem:
-        "Wellness ürünleri sonuç için düzenli kullanım ister; ara veren müşteri ürün etkisini görmez ve markayı bırakır.",
+        "Wellness ürünleri çoğunlukla düzenli kullanım için alınır. Ürün bittiğinde yeniden sipariş vermeyen müşteri rutini bırakabilir.",
       solutionLabel: "Neden mantıklı?",
       solution:
-        "Abonelik; hedefe yönelik program paketleri (30/60 gün) ve hatırlatmalarla rutin sadakatini artırır.",
+        "Abonelik, ürünü kullanım süresine göre yeniden gönderir. Süreli planlarla müşteriye başı ve sonu belli bir program da sunabilirsiniz.",
     },
     advantages: {
       intro: {
         eyebrow: "Avantajlar",
         title: "Wellness markalarında aboneliğin avantajları",
         titleEmphasis: "avantajları",
-        description: "Program paketleri ve çapraz kategori kombinasyonları wellness markalarında yaygındır.",
+        description:
+          "Rutin setleri ve süreli programlar bu kategoride sık tercih edilir.",
       },
       items: [
         {
           id: "well-adv-1",
           icon: "sparkles",
-          title: "Program paketleri",
+          title: "Süreli programlar",
           description:
-            "30 günlük detoks, 60 günlük protein veya uyku rutini gibi süreli paketler.",
+            "Dönem sınırı olan planlarla örneğin üç aylık bir program sunun; program tamamlandığında abonelik kendiliğinden sona ersin.",
         },
         {
           id: "well-adv-2",
           icon: "layers",
           title: "Rutin setleri",
           description:
-            "Takviye, kişisel bakım ve aksesuarı tek abonelik programında birleştirin.",
+            "Birlikte kullanılan ürünleri tek pakette birleştirin; müşteri tek abonelikle tüm rutinini alsın.",
         },
         {
           id: "well-adv-3",
           icon: "gauge",
-          title: "Sadakat ve üst plan satışı",
+          title: "Sadakati ödüllendiren indirimler",
           description:
-            "Abone müşteriye özel içerik ve üst plan teklifleri; abone değeri odaklı büyüme.",
+            "Dinamik planlarla aboneliğin ilerleyen dönemlerinde farklı indirim oranları uygulayın.",
         },
       ],
     },
     whyRely: {
       intro: {
         eyebrow: "Neden RELY",
-        title: "Wellness için RELY tercih sebepleri",
-        titleEmphasis: "tercih sebepleri",
+        title: "Wellness için RELY",
+        titleEmphasis: "için RELY",
         description:
-          "Çok kanallı wellness markaları için tek abonelik omurgası: tahsilat, müşteri portalı ve bildirimler.",
+          "Doğrudan satış, otomatik tahsilat ve bildirimler tek altyapıda.",
       },
       items: [
         {
@@ -745,21 +758,21 @@ export const subscriptionVerticalsContent: Record<
           icon: "globe",
           title: "Doğrudan müşteri ilişkisi",
           description:
-            "Pazar yerine bağımlı olmadan kendi domaininizde abonelik ve yenileme.",
+            "Abonelik satışını kendi alan adınızdaki sitede yaparsınız; müşteri ilişkisi pazaryerine bağlı kalmaz.",
         },
         {
           id: "well-rely-2",
           icon: "shield",
-          title: "Tahsilat ve abone kaybı kontrolü",
+          title: "Ödeme takibi ve duraklatma",
           description:
-            "Başarısız ödeme kurtarma ve duraklatma; program yarıda kalmaz.",
+            "Başarısız ödemelerde otomatik yeniden deneme; müşteri ara vermek istediğinde iptal yerine duraklatma seçeneği.",
         },
         {
           id: "well-rely-3",
           icon: "workflow",
-          title: "Bildirimler",
+          title: "Otomatik bildirimler",
           description:
-            "Sonraki teslimat, ödeme ve kargo bildirimleri; destek talebi hacmini düşürür.",
+            "Yenileme hatırlatması, ödeme ve iptal bildirimleri e-posta ve SMS ile otomatik gönderilir.",
         },
       ],
     },
@@ -768,29 +781,31 @@ export const subscriptionVerticalsContent: Record<
       items: [
         {
           id: "well-faq-1",
-          question: "Farklı wellness programları aynı anda sunulabilir mi?",
-          answer: "Birden fazla plan ve paket tanımlanır; müşteri kayıtta veya portalde seçim yapar.",
+          question: "Farklı programları aynı anda sunabilir miyim?",
+          answer:
+            "Evet. Her ürün için birden fazla plan ve farklı paketler tanımlayabilirsiniz; müşteri aboneliği başlatırken seçimini yapar.",
         },
         {
           id: "well-faq-2",
-          question: "Abonelik hediye olarak verilebilir mi?",
-          answer: "Hediye çeki ile belirli süreli abonelik hediye edilebilir; alıcı portaldan aktivasyon yapar.",
+          question: "Program bitince abonelik kendiliğinden sona erer mi?",
+          answer:
+            "Plana dönem sınırı eklerseniz, belirlenen dönem sayısı tamamlandığında abonelik otomatik olarak sona erer. Sınır koymazsanız abonelik iptal edilene kadar devam eder.",
         },
         {
           id: "well-faq-3",
-          question: "E-ticaret altyapımla entegre mi?",
+          question: "E-ticaret altyapımla çalışır mı?",
           answer:
-            "RELY, kullandığınız e-ticaret altyapısına bağlanır; ürün ve sipariş akışı mağazanızla senkron kalır.",
+            marketingEcommerceIntegrationsSummary,
         },
         {
           id: "well-faq-4",
-          question: "Kurumsal wellness paketleri mümkün mü?",
-          answer: "Çoklu abonelik ve özel fiyatlandırma için satış ekibimizle iletişime geçebilirsiniz.",
+          question: "Şirketlere yönelik toplu abonelik mümkün mü?",
+          answer:
+            "Bu tür özel ihtiyaçlar için satış ekibimizle görüşebilirsiniz; kapsamı ve uygulanabilirliği birlikte değerlendiririz.",
         },
       ],
     },
   },
-
   ...additionalSubscriptionVerticalsContent,
 };
 

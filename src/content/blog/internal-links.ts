@@ -14,6 +14,31 @@ export function blogPostHref(slug: string): string {
 
 /** Her yazı için 3 ilgili blog yazısı (çift yönlü ağ). */
 const blogRelatedSlugs: Record<string, string[]> = {
+  "e-ticaret-abonelik-sistemi-nasil-kurulur": [
+    "shopify-abonelik-oncesi",
+    "abonelik-altyapisi-secme-rehberi",
+    "abonelik-indirim-teslimat-kargo-stratejisi",
+  ],
+  "abonelik-altyapisi-secme-rehberi": [
+    "tekrarlayan-odeme-ve-abonelik-platformu",
+    "abonelikli-satis-maliyeti",
+    "e-ticaret-abonelik-sistemi-nasil-kurulur",
+  ],
+  "tekrarlayan-odeme-ve-abonelik-platformu": [
+    "basarisiz-odemeler-gelir-kaybi",
+    "abonelik-altyapisi-secme-rehberi",
+    "e-ticaret-abonelik-sistemi-nasil-kurulur",
+  ],
+  "abonelikli-satis-maliyeti": [
+    "abonelik-indirim-teslimat-kargo-stratejisi",
+    "ltv-nasil-artirilir",
+    "mrr-tekrarlayan-gelir-hesaplama",
+  ],
+  "abonelik-indirim-teslimat-kargo-stratejisi": [
+    "abonelikli-satis-maliyeti",
+    "abonelik-urun-kategorileri",
+    "churn-azaltma-10-yol",
+  ],
   "tekrar-eden-gelir-nedir": [
     "mrr-tekrarlayan-gelir-hesaplama",
     "tek-seferlik-satistan-tekrarlayan-gelire-gecis",
@@ -93,6 +118,34 @@ const blogRelatedSlugs: Record<string, string[]> = {
 
 /** Yazıya özel ek platform linkleri. */
 const blogExtraPlatformLinks: Record<string, BlogLinkItem[]> = {
+  "e-ticaret-abonelik-sistemi-nasil-kurulur": [
+    {
+      href: routes.features.storefront,
+      label: "Abonelik vitrini",
+      description: "Abonelerin planını, teslimatını ve kartını yönettiği müşteri portalı.",
+    },
+  ],
+  "abonelik-altyapisi-secme-rehberi": [
+    {
+      href: routes.features.integrations,
+      label: "Entegrasyonlar",
+      description: "Mevcut mağaza ve ödeme altyapınızla bağlantı.",
+    },
+  ],
+  "tekrarlayan-odeme-ve-abonelik-platformu": [
+    {
+      href: routes.features.billing,
+      label: "Otomatik tahsilat",
+      description: "Kart saklama destekleyen sanal POS ile token'lı yenileme.",
+    },
+  ],
+  "abonelik-indirim-teslimat-kargo-stratejisi": [
+    {
+      href: routes.features.plans,
+      label: "Abonelik planları",
+      description: "Ürün bazında sıklık ve indirim oranı tanımlayın.",
+    },
+  ],
   "basarisiz-odemeler-gelir-kaybi": [
     {
       href: routes.features.recovery,

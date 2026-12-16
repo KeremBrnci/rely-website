@@ -7,6 +7,9 @@ import { blogPostHref } from "@/content/blog/internal-links";
 import { blogPostsMeta } from "@/content/blog/post-meta";
 import type { FeatureContent, FeatureKey } from "@/content/marketing/features";
 import { featuresContent } from "@/content/marketing/features";
+import type { SolutionKey } from "@/content/marketing/solutions";
+import { solutionsContent } from "@/content/marketing/solutions";
+import { normalizeTitleSegment } from "@/lib/seo/title";
 import type {
   MarketingInternalLinks,
   MarketingLinkGroup,
@@ -56,6 +59,11 @@ function featureLink(key: FeatureKey, description?: string): MarketingLinkItem {
   return { href: featuresContent[key].href, label: featureLabel(key), description };
 }
 
+function solutionLink(key: SolutionKey): MarketingLinkItem {
+  const { href, meta } = solutionsContent[key];
+  return { href, label: normalizeTitleSegment(meta.title), description: meta.description };
+}
+
 function blogLink(slug: string, description?: string): MarketingLinkItem {
   return {
     href: blogPostHref(slug),
@@ -91,7 +99,7 @@ const verticalHeroLinkSuffix: Record<SubscriptionVerticalKey, string> = {
   beauty:
     " İlk abone dönüşümünde [hediye çekleri](/ozellikler/hediye-cekleri) ve [abonelik planları](/ozellikler/abonelik-planlari) işinize yarar.",
   supplements:
-    " Düzenli yenileme için [otomatik tahsilat](/ozellikler/otomatik-tahsilat) ve [ödeme kurtarma](/ozellikler/odeme-kurtarma) kritik.",
+    " Düzenli yenileme için [otomatik tahsilat](/ozellikler/otomatik-tahsilat) ve [ödeme kurtarma](/ozellikler/odeme-kurtarma) öne çıkar.",
   petFood:
     " Tekrarlayan mama siparişlerinde [paketler](/ozellikler/paketler) ve [otomatik tahsilat](/ozellikler/otomatik-tahsilat) öne çıkar.",
   mealKits:
@@ -103,15 +111,15 @@ const verticalHeroLinkSuffix: Record<SubscriptionVerticalKey, string> = {
   healthySnacks:
     " Kutu aboneliklerinde [paketler](/ozellikler/paketler) ve sıklık yönetimi [abonelik planları](/ozellikler/abonelik-planlari) ile kurulur.",
   grocery:
-    " Tekrarlayan market siparişlerinde [otomatik tahsilat](/ozellikler/otomatik-tahsilat) ve [entegrasyonlar](/ozellikler/entegrasyonlar) şart.",
+    " Tekrarlayan market siparişlerinde [otomatik tahsilat](/ozellikler/otomatik-tahsilat) ve [entegrasyonlar](/ozellikler/entegrasyonlar) birlikte çalışır.",
   specialtyPantry:
     " Gurme setler için [paketler](/ozellikler/paketler) ve [hediye çekleri](/ozellikler/hediye-cekleri); [ürün kategorileri rehberi](/blog/abonelik-urun-kategorileri).",
   householdEssentials:
-    " Düzenli yenilemede [otomatik tahsilat](/ozellikler/otomatik-tahsilat) ve [ödeme kurtarma](/ozellikler/odeme-kurtarma) kritik.",
+    " Düzenli yenilemede [otomatik tahsilat](/ozellikler/otomatik-tahsilat) ve [ödeme kurtarma](/ozellikler/odeme-kurtarma) öne çıkar.",
   functionalBeverages:
-    " Periyodik teslimat için [abonelik planları](/ozellikler/abonelik-planlari) ve [mağaza entegrasyonu](/ozellikler/entegrasyonlar) hız kazandırır.",
+    " Periyodik teslimat için [abonelik planları](/ozellikler/abonelik-planlari) ve [mağaza entegrasyonu](/ozellikler/entegrasyonlar) birlikte kullanılır.",
   protein:
-    " Sporcu besinlerinde [paketler](/ozellikler/paketler) ve abone kaybını [duraklatma yönetimi](/ozellikler/duraklatma-iptal) ile azaltın.",
+    " Sporcu besinlerinde [paketler](/ozellikler/paketler) ve ara dönemler için [duraklatma](/ozellikler/duraklatma-iptal) seçeneği öne çıkar.",
 };
 
 /** Özellik sayfası hero altına eklenecek cümleler. */
@@ -135,7 +143,7 @@ const featureHeroLinkSuffix: Record<FeatureKey, string> = {
   billing:
     " Mağaza bağlantısı [entegrasyonlar](/ozellikler/entegrasyonlar); abonelik kurmadan önce [hazırlık rehberi](/blog/shopify-abonelik-oncesi).",
   integrations:
-    " Kurulum sonrası [ürün sayfamızdaki](/urun) modüller ve [fiyatlandırma](/fiyatlandirma) netleşir.",
+    " Shopify mağazaları için ayrıntılar [Shopify abonelik sistemi](/shopify-abonelik-sistemi) sayfasında; kurulum sonrası [ürün sayfamızdaki](/urun) modüller ve [fiyatlandırma](/fiyatlandirma) netleşir.",
   mobileApp:
     " Uygulama içinde [abonelik vitrini](/ozellikler/abonelik-vitrini) ve [bildirimler](/ozellikler/bildirimler) aynı altyapıyla çalışır.",
 };
@@ -225,9 +233,23 @@ const featureRelatedBlog: Record<FeatureKey, string[]> = {
   notifications: ["basarisiz-odemeler-gelir-kaybi"],
   recovery: ["basarisiz-odemeler-gelir-kaybi"],
   pause: ["churn-azaltma-10-yol"],
-  billing: ["mrr-tekrarlayan-gelir-hesaplama"],
+  billing: ["tekrarlayan-odeme-ve-abonelik-platformu", "mrr-tekrarlayan-gelir-hesaplama"],
   integrations: ["shopify-abonelik-oncesi"],
   mobileApp: ["churn-azaltma-10-yol"],
+};
+
+const featureRelatedSolutions: Record<FeatureKey, SolutionKey[]> = {
+  plans: ["value"],
+  bundles: ["value"],
+  vouchers: ["acquire", "reward"],
+  storefront: ["acquire"],
+  management: ["efficiency"],
+  notifications: ["retention"],
+  recovery: ["retention"],
+  pause: ["retention"],
+  billing: ["efficiency"],
+  integrations: ["efficiency"],
+  mobileApp: ["retention"],
 };
 
 function buildVerticalInternalLinks(key: SubscriptionVerticalKey): MarketingInternalLinks {
@@ -272,6 +294,14 @@ function buildFeatureInternalLinks(key: FeatureKey): MarketingInternalLinks {
     groups.push({
       title: "İlgili özellikler",
       items: features.map((featureKey) => featureLink(featureKey)),
+    });
+  }
+
+  const solutions = featureRelatedSolutions[key] ?? [];
+  if (solutions.length > 0) {
+    groups.push({
+      title: "İlgili çözümler",
+      items: solutions.map((solutionKey) => solutionLink(solutionKey)),
     });
   }
 

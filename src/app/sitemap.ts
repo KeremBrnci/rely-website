@@ -14,13 +14,12 @@ function toSitemapChangeFrequency(
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteBaseUrl();
-  const fallbackModified = new Date();
 
   return getSiteUrlEntries().map((entry) => ({
     url: entry.path === "/" ? `${base}/` : `${base}${entry.path}`,
-    lastModified: entry.lastModified
-      ? new Date(`${entry.lastModified}T12:00:00Z`)
-      : fallbackModified,
+    ...(entry.lastModified
+      ? { lastModified: new Date(`${entry.lastModified}T12:00:00Z`) }
+      : {}),
     changeFrequency: toSitemapChangeFrequency(entry.changeFrequency),
     priority: entry.priority,
   }));

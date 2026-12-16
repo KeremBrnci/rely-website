@@ -3,6 +3,61 @@ import type { BlogPostMeta } from "@/content/blog/types";
 /** Liste sayfası ve generateStaticParams için meta. */
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: "e-ticaret-abonelik-sistemi-nasil-kurulur",
+    title: "E-Ticarette Abonelik Sistemi Nasıl Kurulur? Adım Adım Rehber",
+    description:
+      "E-ticarette abonelik sistemi kurulumu adım adım: ürün seçimi, abonelik planları, otomatik tahsilat, sipariş yönetimi, teslimat ve müşteri portalı.",
+    excerpt:
+      "Abonelik sistemi bir buton değil, birlikte çalışan altı katmandır. Ürün seçiminden müşteri portalına kurulum sırası, test senaryoları ve örnek takvim.",
+    publishedAt: "2026-12-17",
+    readingTimeMinutes: 8,
+    category: "Operasyon",
+  },
+  {
+    slug: "abonelik-altyapisi-secme-rehberi",
+    title: "Abonelik Altyapısı Seçerken Dikkat Edilmesi Gereken 10 Kriter",
+    description:
+      "Abonelik altyapısı seçim kriterleri: entegrasyon, ödeme sağlayıcısı bağımsızlığı, operasyon, ölçeklenebilirlik, güvenlik, müşteri deneyimi ve toplam maliyet.",
+    excerpt:
+      "Seçim hataları çoğu zaman eksik özellikten değil, sonradan fark edilen bağımlılıklardan doğar. 10 kriter, sorulacak sorular ve örnek puanlama tablosu.",
+    publishedAt: "2026-12-17",
+    readingTimeMinutes: 7,
+    category: "E-ticaret",
+  },
+  {
+    slug: "tekrarlayan-odeme-ve-abonelik-platformu",
+    title: "Tekrarlayan Ödeme Sistemi ile Abonelik Platformu Arasındaki Farklar",
+    description:
+      "Tekrarlayan ödeme sistemi ile abonelik platformu farkı nedir? Ödeme kuruluşu tahsilat altyapısı ile abonelik yönetiminin karşılaştırma tablosu.",
+    excerpt:
+      "Tekrarlayan ödeme parayı tahsil eder; abonelik platformu sipariş, teslimat ve müşteri süreçlerini yönetir. Hangi iş hangi katmanda, karşılaştırmalı anlatım.",
+    publishedAt: "2026-12-17",
+    readingTimeMinutes: 6,
+    category: "Tahsilat",
+  },
+  {
+    slug: "abonelikli-satis-maliyeti",
+    title: "E-Ticarette Abonelikli Satış Yapmanın Maliyeti Nedir?",
+    description:
+      "Abonelikli satış maliyeti nedir? Yazılım, entegrasyon, ödeme komisyonu, lojistik, operasyon, indirim ve müşteri edinme kalemleri örnek hesaplarla.",
+    excerpt:
+      "Abonelik maliyeti yazılım faturasından ibaret değil. Maliyet kalemleri, sipariş başı katkı hesabı ve üç farklı ölçekte varsayımsal marka senaryosu.",
+    publishedAt: "2026-12-17",
+    readingTimeMinutes: 8,
+    category: "Gelir",
+  },
+  {
+    slug: "abonelik-indirim-teslimat-kargo-stratejisi",
+    title: "Abonelik Modelinde İndirim, Teslimat Sıklığı ve Kargo Stratejisi Nasıl Belirlenir?",
+    description:
+      "Abonelik indirim oranı, ilk sipariş indirimi, teslimat sıklığı ve ücretsiz kargo baremi nasıl belirlenir? Tüketim süresi ve kârlılık hesaplarıyla rehber.",
+    excerpt:
+      "İndirim, sıklık ve kargo aynı bütçeden beslenir. Tükenme süresinden sıklık, minimum katkıdan indirim oranı ve barem kararını örnek hesaplarla verin.",
+    publishedAt: "2026-12-17",
+    readingTimeMinutes: 8,
+    category: "Strateji",
+  },
+  {
     slug: "tekrar-eden-gelir-nedir",
     title: "Tekrar Eden Gelir Nedir? E-Ticarette Sürdürülebilir Büyümenin Anahtarı",
     description:

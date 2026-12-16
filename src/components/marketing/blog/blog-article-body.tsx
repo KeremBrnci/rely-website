@@ -1,3 +1,4 @@
+import { BlogArticleTable } from "@/components/marketing/blog/blog-article-table";
 import { BlogLinksBlock, BlogRichTextParagraph } from "@/components/marketing/blog/blog-links-block";
 import { BlogRichText } from "@/components/marketing/blog/blog-rich-text";
 import type { BlogPostSection } from "@/content/blog/types";
@@ -68,6 +69,15 @@ export function BlogArticleBody({ sections }: { sections: BlogPostSection[] }) {
                   </li>
                 ))}
               </ul>
+            );
+          case "table":
+            return (
+              <BlogArticleTable
+                key={`${index}-table`}
+                caption={block.caption}
+                headers={block.headers}
+                rows={block.rows}
+              />
             );
           case "links":
             return (

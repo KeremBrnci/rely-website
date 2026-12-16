@@ -16,8 +16,12 @@ import {
   marketingEnterprisePricingContactLabel,
   marketingPlatformMonthlyFee,
   marketingPlatformMonthlyFeePerMonthLabel,
-  marketingSetupReadyPhrase,
+  marketingCustomIntegrationPhrase,
+  marketingEcommerceIntegrationsSummary,
+  marketingEcommercePlatformIntegrationsPhrase,
+  marketingSetupDurationPhrase,
   marketingSuccessFeeOnlySubscriptionRevenue,
+  marketingSuccessFeeRateRangeLabel,
   marketingSuccessFeeSummaryLabel,
   marketingSuccessFeeTiers,
 } from "@/config/marketing/copy";
@@ -82,7 +86,7 @@ const platformCapabilities: PricingValueItem[] = [
   {
     id: "integrations",
     title: "Mevcut sistemlerinizle bağlanın",
-    body: "Shopify, İkas, Ticimax ve T-Soft mağazalarınızla ürün ve sipariş senkronu kurulur. Mağaza değiştirmeniz gerekmez.",
+    body: `${marketingEcommercePlatformIntegrationsPhrase} mağazalarınızla ürün ve sipariş senkronu kurulur; mağaza değiştirmeniz gerekmez. ${marketingCustomIntegrationPhrase}`,
   },
   {
     id: "payments",
@@ -90,14 +94,14 @@ const platformCapabilities: PricingValueItem[] = [
     body: "Kart saklama destekleyen mevcut sanal POS’unuzla çalışın. Tahsilat sağlayıcınız üzerinden devam eder.",
   },
   {
-    id: "api",
-    title: "Operasyonu sistemlerinize bağlayın",
-    body: "API ve webhook’larla ERP, CRM ve iç araçlarınıza abonelik olaylarını aktarın.",
+    id: "orders",
+    title: "Siparişler mağazanıza aktarılır",
+    body: "Aboneliklerden oluşan siparişler otomatik oluşturulur ve mağaza panelinize yansır. Operasyon ekibiniz alışık olduğu akışla çalışır.",
   },
   {
     id: "analytics",
-    title: "Tekrarlayan geliri izleyin",
-    body: "Abonelik cirosu, yenileme ve kayıp sinyallerini operasyon kararlarına bağlayacak görünürlük sağlayın.",
+    title: "Abonelikleri tek panelden izleyin",
+    body: "Aktif, duraklatılmış ve iptal edilmiş abonelikleri; sonraki ödeme ve gönderim tarihlerini ve abonelik geçmişini tek ekranda görün.",
   },
 ];
 
@@ -149,7 +153,7 @@ const pricingFaqItems: PricingFaqItem[] = [
   {
     id: "pf-1b",
     question: "Platform ücreti cirodan bağımsız mı?",
-    answer: `Evet. Platform ücreti tüm hacimlerde aylık ${marketingPlatformMonthlyFee}'dir. Değişen yalnızca Başarı Payı oranıdır: aylık abonelik cironuz büyüdükçe oran %2,19'dan %1,19'a kadar düşer.`,
+    answer: `Evet. Platform ücreti tüm hacimlerde aylık ${marketingPlatformMonthlyFee}'dir. Değişen yalnızca Başarı Payı oranıdır: aylık abonelik cironuz büyüdükçe oran kademeli olarak düşer (${marketingSuccessFeeRateRangeLabel}).`,
   },
   {
     id: "pf-2",
@@ -166,13 +170,12 @@ const pricingFaqItems: PricingFaqItem[] = [
     id: "pf-4",
     question: "Mağaza değiştirmek gerekir mi?",
     answer:
-      "Hayır. Shopify, İkas, Ticimax veya T-Soft mağazanız yerinde kalır. Abonelik planları, tahsilat ve müşteri portalı RELY üzerinden yönetilir.",
+      "Hayır. Mevcut mağazanız yerinde kalır. Abonelik planları, tahsilat ve müşteri portalı RELY üzerinden yönetilir.",
   },
   {
     id: "pf-5",
     question: "Hangi platformlar destekleniyor?",
-    answer:
-      "Shopify, İkas, Ticimax ve T-Soft. Ürün ve sipariş senkronu mevcut operasyonunuzu bozmadan kurulur. Entegrasyon kapsamı görüşmede netleştirilir.",
+    answer: `${marketingEcommerceIntegrationsSummary} Ürün ve sipariş senkronu mevcut operasyonunuzu bozmadan kurulur; özel entegrasyon kapsamı görüşmede netleştirilir.`,
   },
   {
     id: "pf-6",
@@ -194,23 +197,22 @@ const pricingFaqItems: PricingFaqItem[] = [
   {
     id: "pf-8",
     question: "Canlıya geçiş ne kadar sürer?",
-    answer: `Hazırlık düzeyine göre değişir. Hızlı başlangıçta birçok mağaza ${marketingSetupReadyPhrase} hale gelir. Mevcut abone taşıma veya özel entegrasyon varsa süre birlikte planlanır.`,
+    answer: `${marketingSetupDurationPhrase} Mevcut abone taşıma veya özel entegrasyon gerekiyorsa canlıya geçiş planı ekibimizle birlikte netleştirilir.`,
   },
 ];
 
 export const pricingPageMeta = {
-  title: "Fiyatlandırma",
-  description:
-    "RELY Subs abonelik altyapısı: platform ücreti ve yalnızca abonelik cirosuna uygulanan kademeli Başarı Payı. Tek seferlik siparişlerden pay alınmaz. Native mobil uygulama ayrı hizmet olarak sunulur.",
+  title: "Abonelik Sistemi Fiyatları",
+  description: `Abonelik sistemi fiyatları: aylık ${marketingPlatformMonthlyFee} platform ücreti ve yalnızca abonelik cirosuna uygulanan kademeli Başarı Payı (${marketingSuccessFeeRateRangeLabel}). Tek seferlik siparişlerden pay alınmaz.`,
 } as const;
 
 export const pricingPageContent = {
   hero: {
-    eyebrow: "E-Ticaret Abonelik Altyapısı",
-    title: "Markanızı Abonelik Modeliyle Büyütün",
-    titleEmphasis: "Abonelik Modeliyle",
+    eyebrow: "Abonelik altyapısı maliyeti",
+    title: "Abonelik Sistemi Fiyatları: Büyümenizle Ölçeklenen Model",
+    titleEmphasis: "Büyümenizle Ölçeklenen",
     subtitle:
-      "Shopify, İkas, Ticimax veya T-Soft mağazanız yerinde kalır. Abonelik yönetimi, otomatik tahsilat, müşteri portalı ve ödeme kurtarmayı mevcut operasyonunuza ekleyin.",
+      "Mevcut e-ticaret mağazanız yerinde kalır. Abonelik yönetimi, otomatik tahsilat, müşteri portalı ve ödeme kurtarmayı mevcut operasyonunuza ekleyin.",
     primaryCta: { label: "Demo Talep Et", href: routes.contactForm },
     secondaryCta: { label: "Platformu Yakından İncele", href: routes.product },
   },
@@ -285,7 +287,7 @@ export const pricingPageContent = {
         id: "platform-fee",
         label: "Platform Ücreti",
         title: "Platform Ücreti Neleri Kapsar?",
-        body: "Dashboard, müşteri portalı, API ve webhook’lar, mağaza entegrasyonları, güvenlik, güncellemeler, ürün geliştirmeleri ve teknik destek bu sabit ücretin kapsamındadır. Abonelik operasyonunun sürekli çalışan katmanını finanse eder.",
+        body: "Yönetim paneli, müşteri portalı, mağaza entegrasyonları, güvenlik, güncellemeler, ürün geliştirmeleri ve teknik destek bu sabit ücretin kapsamındadır. Abonelik operasyonunun sürekli çalışan katmanını finanse eder.",
       },
       {
         id: "success-fee",
@@ -311,7 +313,7 @@ export const pricingPageContent = {
         {
           id: "tier",
           title: "İlgili dilim",
-          body: "Bu hacim ₺1.000.001 – ₺5.000.000 dilimine düşer; Başarı Payı %1,79 olarak uygulanır.",
+          body: `Bu hacim ${marketingSuccessFeeTiers[1].range} dilimine düşer; Başarı Payı ${marketingSuccessFeeTiers[1].rate} olarak uygulanır.`,
         },
         {
           id: "excluded",
@@ -346,8 +348,8 @@ export const pricingPageContent = {
       {
         id: "keep-ops",
         title: "Mevcut Operasyonunuzu Koruyun",
-        body: "Shopify, İkas, Ticimax veya T-Soft altyapınızı değiştirmeden abonelik modelini devreye alın. Mağaza migrasyonu olmadan abonelik katmanı eklenir.",
-        accent: "Migration riski oluşmaz.",
+        body: "Mevcut e-ticaret altyapınızı değiştirmeden abonelik modelini devreye alın. Mağaza migrasyonu olmadan abonelik katmanı eklenir.",
+        accent: "Mağaza migrasyonu gerekmez.",
       },
       {
         id: "success-aligned",
@@ -365,19 +367,19 @@ export const pricingPageContent = {
         id: "recovery",
         title: "Başarısız Tahsilatların Etkisini Azaltın",
         body: "Kart reddi ve geçici hatalarda abonelik sessizce düşmez. Kurtarma akışı çalışır; gelir kaybı operasyonel olarak sınırlanır.",
-        accent: "İstek dışı churn azalır.",
+        accent: "Ödeme kaynaklı abonelik kayıplarını azaltmaya yardımcı olur.",
       },
       {
         id: "support",
         title: "Destek Operasyonunu Hafifletin",
         body: "Müşteriler plan, adres, kart ve teslimat bilgisini self-servis yönetir. Destek ekibi istisna ve deneyim konularına odaklanır.",
-        accent: "Ticket hacmi düşer.",
+        accent: "Rutin destek taleplerini azaltmaya yardımcı olur.",
       },
       {
         id: "metrics",
-        title: "Abonelik Performansını Ölçün",
-        body: "MRR, LTV, churn ve yenileme oranını tek panelden izleyin. Abonelik performansını operasyon kararlarına bağlayın.",
-        accent: "Raporlama görünürlüğü artar.",
+        title: "Abonelik Operasyonunu Görün",
+        body: "Abonelik durumlarını, siparişleri, ödemeleri ve abonelik olaylarını tek panelden izleyin. Operasyon kararlarını güncel veriye dayandırın.",
+        accent: "Operasyon görünürlüğü artar.",
       },
     ],
   },
@@ -394,7 +396,7 @@ export const pricingPageContent = {
     primary: { label: "Görüşme planlayın", href: routes.contactForm },
     footnotes: [
       "Tek seferlik siparişlerden pay alınmaz",
-      "Shopify, İkas, Ticimax, T-Soft",
+      `${marketingEcommercePlatformIntegrationsPhrase} + API ile özel entegrasyon`,
       "Ürün aynı · hizmet seviyesi seçilir",
     ],
   },

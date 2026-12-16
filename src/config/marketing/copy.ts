@@ -2,16 +2,9 @@
  * Site genelinde tekrarlayan pazarlama ifadeleri — kurulum süresi, tahsilat vb.
  */
 
-/** Hızlı Başlangıç ile satışa hazır olma süresi. */
-export const marketingSetupReadyPhrase = "yaklaşık 30 dakikada satışa hazır";
-
-export const marketingSetupReadyHighlight = "~30 dakikada satışa hazır";
-
-export const marketingSetupSelfServiceLabel = "Kendi kendine kurulum (~30 dakika)";
-
-export const marketingSetupComparisonLabel = "Kendi kendine kurulum (~30 dk)";
-
-export const marketingSetupQuickStartLabel = "Kurulum için ~30 dakikalık hızlı başlangıç";
+/** Kurulum süresi — kesin süre vaadi verilmez; tüm kaynaklarda bu ifade kullanılır. */
+export const marketingSetupDurationPhrase =
+  "Kurulum süresi; markanın mevcut e-ticaret altyapısına, ödeme sağlayıcısına ve entegrasyon ihtiyaçlarına göre değişir.";
 
 /** SSS ve güven metinleri — kart saklama. */
 export const marketingCardStorageFaqAnswer =
@@ -21,10 +14,25 @@ export const marketingAutoBillingIncludeLabel =
   "Otomatik tahsilat (kart saklama destekleyen sanal POS'lar)";
 
 export const marketingPaymentProvidersShortLabel =
-  "Tahsilat: Kart saklama (tokenization) destekleyen tüm ödeme sağlayıcıları ile entegrasyon";
+  "Tahsilat: Kart saklama (tokenization) destekleyen ödeme sağlayıcılarıyla entegrasyon";
 
 export const marketingPaymentIntegrationsPhrase =
-  "Kart saklama (token) hizmeti sunan tüm sanal POS ve ödeme kuruluşlarıyla çalışır (Craftgate, İyzico ve diğerleri).";
+  "Kart saklama (token) ve tekrarlayan ödeme destekleyen sanal POS ve ödeme kuruluşlarıyla çalışır (Craftgate, İyzico ve diğerleri).";
+
+/** Hazır bağlantısı olan e-ticaret altyapıları — docs/rely-product-reference.md ile hizalı tutun. */
+export const marketingEcommercePlatformIntegrations = ["Shopify", "İkas"] as const;
+
+export const marketingEcommercePlatformIntegrationsLabel =
+  marketingEcommercePlatformIntegrations.join(", ");
+
+/** Türkçe cümle içi kullanım: "Shopify ve İkas". */
+export const marketingEcommercePlatformIntegrationsPhrase =
+  marketingEcommercePlatformIntegrations.join(" ve ");
+
+export const marketingCustomIntegrationPhrase =
+  "Diğer e-ticaret altyapıları için API ile özel entegrasyon imkânı sunulur.";
+
+export const marketingEcommerceIntegrationsSummary = `Hazır entegrasyonlar: ${marketingEcommercePlatformIntegrationsPhrase}. ${marketingCustomIntegrationPhrase}`;
 
 export const marketingTokenBillingPhrase =
   "Kart saklama destekleyen sanal POS'larla token'lı tekrarlayan tahsilat";
@@ -68,7 +76,7 @@ export const marketingSuccessFeeTiers: readonly MarketingSuccessFeeTier[] = [
 export const marketingSuccessFeeSummaryLabel = "Kademeli Başarı Payı";
 
 /** En yüksek ve en düşük Başarı Payı oranı (SEO / SSS metinleri). */
-export const marketingSuccessFeeRateRangeLabel = "%2,19 – %1,19";
+export const marketingSuccessFeeRateRangeLabel = `${marketingSuccessFeeTiers[0].rate} – ${marketingSuccessFeeTiers[marketingSuccessFeeTiers.length - 1].rate}`;
 
 /** SSS — fiyatlandırma, taşıma, ödeme (anasayfa dışı sayfalar). */
 export const marketingPlatformPricingFaqAnswer =

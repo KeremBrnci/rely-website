@@ -48,4 +48,7 @@ export const homeRevenueIntelligence = {
       deltaTone: "positive",
     },
   ] satisfies HomeIntelligenceStat[],
+  /** Rakamlar ve panel görseli temsilîdir; gerçek müşteri verisiyle karıştırılmamalı. */
+  sampleDataNote:
+    "Örnek panel görünümü: Gösterilen rakamlar temsilîdir, gerçek müşteri verisi değildir.",
 } as const;

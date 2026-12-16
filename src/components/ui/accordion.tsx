@@ -48,14 +48,17 @@ function AccordionTrigger({
   )
 }
 
+/** Kapalı panel içeriği `hidden="until-found"` ile DOM'da kalır; SSS cevapları sunucu HTML'inde bulunur. */
 function AccordionContent({
   className,
   children,
+  hiddenUntilFound = true,
   ...props
 }: AccordionPrimitive.Panel.Props) {
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
+      hiddenUntilFound={hiddenUntilFound}
       className="overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up"
       {...props}
     >

@@ -8,7 +8,7 @@ import { SEO_PAGE_TITLE_SEGMENTS } from "@/lib/seo/constants";
 export const homeMeta = {
   title: SEO_PAGE_TITLE_SEGMENTS.home,
   description:
-    "RELY Subs, mevcut e-ticaret altyapınıza abonelik e-ticaret katmanı ekler: planlar, otomatik tahsilat, ödeme kurtarma ve müşteri portalı tek panelde. Tekrarlayan gelir oluşturun.",
+    "E-ticaret abonelik altyapısı ile mevcut mağazanıza abonelik planları, otomatik tahsilat ve abone yönetimi ekleyin. Shopify ve İkas ile hazır entegrasyon.",
 } as const;
 
 /** Ana sayfada referanslar bandını göster (geçici olarak kapalı). */
@@ -143,7 +143,7 @@ export const homeFaq = {
       id: "faq-store",
       question: "RELY mevcut mağazamla çalışır mı?",
       answer:
-        "Evet. RELY; Shopify ve İkas dâhil desteklenen e-ticaret altyapılarına bağlanır. Ürünlerinizi senkronize eder ve abonelik operasyonlarını ayrı bir panel üzerinden yönetmenizi sağlar.",
+        "Evet. RELY; Shopify ve İkas ile hazır entegrasyonla çalışır, diğer e-ticaret altyapıları için API ile özel entegrasyon imkânı sunar. Ürünlerinizi senkronize eder ve abonelik operasyonlarını ayrı bir panel üzerinden yönetmenizi sağlar.",
     },
     {
       id: "faq-theme",
@@ -167,7 +167,7 @@ export const homeFaq = {
       id: "faq-self-service",
       question: "Müşteriler aboneliklerini yönetebilir mi?",
       answer:
-        "Evet. Müşteriler teslimat tarihlerini değiştirebilir, ürün ekleyebilir, aboneliklerini duraklatabilir veya iptal edebilir.",
+        "Evet. Müşteriler abonelik sitesi üzerinden aboneliklerini görüntüleyebilir; teslimat tarihini değiştirme, duraklatma ve iptal gibi işlemleri belirlediğiniz kurallar çerçevesinde yapabilir.",
     },
     {
       id: "faq-failed-payments",

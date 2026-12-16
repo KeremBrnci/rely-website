@@ -10,15 +10,11 @@ export const seoBreadcrumbRoots = {
   home: { name: "Ana sayfa", pathname: routes.home } satisfies BreadcrumbItem,
   featuresHub: {
     name: "Özellikler",
-    pathname: routes.features.plans,
-  } satisfies BreadcrumbItem,
-  solutionsHub: {
-    name: "Çözümler",
-    pathname: routes.solutions.acquire,
+    pathname: routes.featuresHub,
   } satisfies BreadcrumbItem,
   sectorsHub: {
     name: "Sektörler",
-    pathname: routes.subscriptions.coffee,
+    pathname: routes.sectorsHub,
   } satisfies BreadcrumbItem,
   blog: { name: "Blog", pathname: routes.blog } satisfies BreadcrumbItem,
 } as const;
@@ -49,6 +45,18 @@ export function referencesBreadcrumbs(): BreadcrumbItem[] {
   ];
 }
 
+export function aboutBreadcrumbs(): BreadcrumbItem[] {
+  return [seoBreadcrumbRoots.home, { name: "Hakkımızda", pathname: routes.about }];
+}
+
+export function featuresHubBreadcrumbs(): BreadcrumbItem[] {
+  return [seoBreadcrumbRoots.home, seoBreadcrumbRoots.featuresHub];
+}
+
+export function sectorsHubBreadcrumbs(): BreadcrumbItem[] {
+  return [seoBreadcrumbRoots.home, seoBreadcrumbRoots.sectorsHub];
+}
+
 export function blogListBreadcrumbs(): BreadcrumbItem[] {
   return [seoBreadcrumbRoots.home, seoBreadcrumbRoots.blog];
 }
@@ -61,45 +69,26 @@ export function blogPostBreadcrumbs(title: string, slug: string): BreadcrumbItem
   ];
 }
 
-export function featureBreadcrumbs(
-  metaTitle: string,
-  pathname: string,
-): BreadcrumbItem[] {
+export function featureBreadcrumbs(metaTitle: string, pathname: string): BreadcrumbItem[] {
   return [
     seoBreadcrumbRoots.home,
     seoBreadcrumbRoots.featuresHub,
-    {
-      name: normalizeTitleSegment(metaTitle),
-      pathname,
-    },
+    { name: normalizeTitleSegment(metaTitle), pathname },
   ];
 }
 
-export function solutionBreadcrumbs(
-  metaTitle: string,
-  pathname: string,
-): BreadcrumbItem[] {
+export function solutionBreadcrumbs(metaTitle: string, pathname: string): BreadcrumbItem[] {
   return [
     seoBreadcrumbRoots.home,
-    seoBreadcrumbRoots.solutionsHub,
-    {
-      name: normalizeTitleSegment(metaTitle),
-      pathname,
-    },
+    { name: normalizeTitleSegment(metaTitle), pathname },
   ];
 }
 
-export function sectorBreadcrumbs(
-  metaTitle: string,
-  pathname: string,
-): BreadcrumbItem[] {
+export function sectorBreadcrumbs(metaTitle: string, pathname: string): BreadcrumbItem[] {
   return [
     seoBreadcrumbRoots.home,
     seoBreadcrumbRoots.sectorsHub,
-    {
-      name: normalizeTitleSegment(metaTitle),
-      pathname,
-    },
+    { name: normalizeTitleSegment(metaTitle), pathname },
   ];
 }
 
@@ -113,6 +102,16 @@ export function ecommerceSeoBreadcrumbs(): BreadcrumbItem[] {
     {
       name: "E-ticaret abonelik sistemi",
       pathname: routes.ecommerceSubscription,
+    },
+  ];
+}
+
+export function shopifySubscriptionBreadcrumbs(): BreadcrumbItem[] {
+  return [
+    seoBreadcrumbRoots.home,
+    {
+      name: "Shopify abonelik sistemi",
+      pathname: routes.shopifySubscription,
     },
   ];
 }

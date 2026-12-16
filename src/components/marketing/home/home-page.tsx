@@ -9,7 +9,7 @@ import { VerticalsSection } from "@/components/marketing/home/verticals-section"
 import { HomePageSeo, PageSeo } from "@/components/seo/page-seo";
 import { routes } from "@/config/routes";
 import { homeFaq, homeMeta, homeTrustedBrandsVisible } from "@/content/marketing/home";
-import { faqItemsToSchema, homeBreadcrumb } from "@/lib/seo";
+import { faqItemsToSchema } from "@/lib/seo";
 
 export function HomePage() {
   return (
@@ -19,7 +19,6 @@ export function HomePage() {
         pathname={routes.home}
         titleSegment={homeMeta.title}
         description={homeMeta.description}
-        breadcrumbs={homeBreadcrumb()}
         faq={faqItemsToSchema(homeFaq.items)}
       />
       <HeroSection />

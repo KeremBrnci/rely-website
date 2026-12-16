@@ -1,33 +1,33 @@
+"use client";
+
 import Script from "next/script";
+import { useEffect } from "react";
 
-import { GOOGLE_ADS_ID } from "@/components/analytics/google-ads";
+import {
+  applyGoogleTagConsent,
+  getGoogleTagScriptId,
+} from "@/components/analytics/google-tag-consent";
+import { useCookieConsent } from "@/lib/consent/use-cookie-consent";
 
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
-
-/** gtag.js bir kez yüklenir; GA4 (varsa) + Google Ads config. */
+/** gtag.js yalnızca analitik veya pazarlama onayı varsa bir kez yüklenir (GA4 + Google Ads). */
 export function GoogleAnalytics() {
-  const primaryId = GA_MEASUREMENT_ID || GOOGLE_ADS_ID;
+  const consent = useCookieConsent();
+  const analytics = consent?.analytics === true;
+  const marketing = consent?.marketing === true;
 
-  const configs: string[] = [];
-  if (GA_MEASUREMENT_ID) {
-    configs.push(`gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false });`);
-  }
-  configs.push(`gtag('config', '${GOOGLE_ADS_ID}');`);
+  useEffect(() => {
+    if (consent === undefined || consent === null) return;
+    applyGoogleTagConsent({ analytics, marketing });
+  }, [consent, analytics, marketing]);
+
+  const scriptId = getGoogleTagScriptId({ analytics, marketing });
+  if (!scriptId) return null;
 
   return (
-    <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${primaryId}`}
-        strategy="lazyOnload"
-      />
-      <Script id="google-analytics" strategy="lazyOnload">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          ${configs.join("\n          ")}
-        `}
-      </Script>
-    </>
+    <Script
+      id="google-tag"
+      src={`https://www.googletagmanager.com/gtag/js?id=${scriptId}`}
+      strategy="lazyOnload"
+    />
   );
 }
