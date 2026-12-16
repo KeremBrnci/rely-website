@@ -85,11 +85,11 @@ export const verticalAssetsByKey: Record<SubscriptionVerticalKey, VerticalAssets
     icon: "supplements",
     heroImage: {
       src: "/images/verticals/editorial/supplements.webp",
-      alt: "Takviye aboneliği — vitamin ve kapsül ürünleri",
+      alt: "Takviye aboneliği — vitamin şişeleri ve abonelik kutusu",
     },
     packageImage: {
       src: "/images/verticals/editorial/supplements-package.webp",
-      alt: "Takviye abonelik paketi — amber şişeler ve program düzeni",
+      alt: "Takviye abonelik paketi — vitamin şişeleri ve kargo kutusu",
     },
     packagePreview: {
       planName: "60 günlük vitamin aboneliği",
@@ -104,11 +104,11 @@ export const verticalAssetsByKey: Record<SubscriptionVerticalKey, VerticalAssets
     icon: "petFood",
     heroImage: {
       src: "/images/verticals/editorial/pet-food.webp",
-      alt: "Pet mama aboneliği — düzenli kibble teslimatı",
+      alt: "Pet mama aboneliği — mama paketi ve abonelik kutusu",
     },
     packageImage: {
       src: "/images/verticals/editorial/pet-food-package.webp",
-      alt: "Pet mama abonelik paketi — mama torbası ve kap",
+      alt: "Pet mama abonelik paketi — mama torbası ve ödül poşetleri",
     },
     packagePreview: {
       planName: "Aylık kuru mama",
@@ -142,11 +142,11 @@ export const verticalAssetsByKey: Record<SubscriptionVerticalKey, VerticalAssets
     icon: "wellness",
     heroImage: {
       src: "/images/verticals/editorial/wellness.webp",
-      alt: "Wellness aboneliği — yoga, fitness ve günlük rutin ürünleri",
+      alt: "Wellness aboneliği — rutin ürünleri ve abonelik kutusu",
     },
     packageImage: {
       src: "/images/verticals/editorial/wellness-package.webp",
-      alt: "Wellness abonelik paketi — matcha, journal ve rutin aksesuarları",
+      alt: "Wellness abonelik paketi — matcha, bitki çayı ve rutin ürünleri",
     },
     packagePreview: {
       planName: "Aylık wellness kutusu",
@@ -203,7 +203,7 @@ export const verticalAssetsByKey: Record<SubscriptionVerticalKey, VerticalAssets
     },
     packageImage: {
       src: "/images/verticals/editorial/grocery-package.webp",
-      alt: "Market abonelik paketi — bez çanta ve temel ürünler",
+      alt: "Market abonelik paketi — temel gıda ve kiler ürünleri",
     },
     packagePreview: {
       planName: "Temel market sepeti",
@@ -237,7 +237,7 @@ export const verticalAssetsByKey: Record<SubscriptionVerticalKey, VerticalAssets
     icon: "grocery",
     heroImage: {
       src: "/images/verticals/editorial/household-essentials.webp",
-      alt: "Ev tüketim ürünleri — deterjan ve temizlik malzemeleri aboneliği",
+      alt: "Ev tüketim aboneliği — temizlik ürünleri kutusu",
     },
     packageImage: {
       src: "/images/verticals/editorial/household-essentials-package.webp",
@@ -275,11 +275,11 @@ export const verticalAssetsByKey: Record<SubscriptionVerticalKey, VerticalAssets
     icon: "protein",
     heroImage: {
       src: "/images/verticals/editorial/protein.webp",
-      alt: "Protein aboneliği — whey tozu ve spor beslenmesi",
+      alt: "Protein aboneliği — protein tozu poşetleri ve shaker",
     },
     packageImage: {
       src: "/images/verticals/editorial/protein-package.webp",
-      alt: "Protein abonelik paketi — toz kutu ve shaker",
+      alt: "Protein abonelik paketi — protein poşetleri ve ölçü kaşığı",
     },
     packagePreview: {
       planName: "Aylık protein tozu",

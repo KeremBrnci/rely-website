@@ -96,7 +96,7 @@ export const subscriptionVerticalsContent: Record<
     key: "coffee",
     href: routes.subscriptions.coffee,
     meta: {
-      title: "Kahve abonelikleri — RELY Subs",
+      title: "Kahve Abonelik Sistemi",
       description:
         "Kahve markaları için abonelik altyapısı: çekirdek ve öğütme seçeneklerine göre planlar, esnek teslimat sıklığı ve kayıtlı kartla otomatik tahsilat.",
     },
@@ -215,7 +215,7 @@ export const subscriptionVerticalsContent: Record<
     key: "beauty",
     href: routes.subscriptions.beauty,
     meta: {
-      title: "Güzellik & cilt bakımı abonelikleri — RELY Subs",
+      title: "Güzellik Abonelik Sistemi",
       description:
         "Güzellik ve cilt bakımı markaları için abonelik altyapısı: rutin ürünlerde düzenli teslimat, abonelik kutuları ve ilk siparişe özel kampanyalar.",
     },
@@ -334,7 +334,7 @@ export const subscriptionVerticalsContent: Record<
     key: "supplements",
     href: routes.subscriptions.supplements,
     meta: {
-      title: "Takviye & vitamin abonelikleri — RELY Subs",
+      title: "Takviye Abonelik Sistemi",
       description:
         "Vitamin ve takviye markaları için abonelik altyapısı: kullanım süresine uygun planlar, ön ödemeli seçenekler ve otomatik yenileme.",
     },
@@ -453,7 +453,7 @@ export const subscriptionVerticalsContent: Record<
     key: "petFood",
     href: routes.subscriptions.petFood,
     meta: {
-      title: "Pet maması & bakım abonelikleri — RELY Subs",
+      title: "Pet Maması Abonelik Sistemi",
       description:
         "Mama ve evcil hayvan ürünleri için abonelik altyapısı: düzenli mama teslimatı, paket seçenekleri ve otomatik tahsilat.",
     },
@@ -572,7 +572,7 @@ export const subscriptionVerticalsContent: Record<
     key: "mealKits",
     href: routes.subscriptions.mealKits,
     meta: {
-      title: "Yemek kiti ve gıda abonelikleri — RELY Subs",
+      title: "Yemek Kiti Abonelik Sistemi",
       description:
         "Yemek kiti ve hazır gıda markaları için abonelik altyapısı: haftalık planlar, menü paketleri ve öngörülebilir sipariş hacmi.",
     },
@@ -691,7 +691,7 @@ export const subscriptionVerticalsContent: Record<
     key: "wellness",
     href: routes.subscriptions.wellness,
     meta: {
-      title: "Wellness abonelikleri — RELY Subs",
+      title: "Wellness Abonelik Sistemi",
       description:
         "Wellness ve kişisel bakım markaları için abonelik altyapısı: rutin setleri, süreli programlar ve esnek planlar.",
     },

@@ -27,7 +27,7 @@ export const additionalSubscriptionVerticalsContent: Record<
     key: "subscriptionBoxes",
     href: routes.subscriptions.subscriptionBoxes,
     meta: {
-      title: "Abonelik kutuları — RELY Subs",
+      title: "Abonelik Kutusu Sistemi",
       description:
         "Aylık keşif ve temalı kutular için abonelik altyapısı: farklı kutu seviyeleri, ön ödemeli planlar ve kampanya kodları.",
     },
@@ -146,7 +146,7 @@ export const additionalSubscriptionVerticalsContent: Record<
     key: "healthySnacks",
     href: routes.subscriptions.healthySnacks,
     meta: {
-      title: "Sağlıklı atıştırmalık abonelikleri — RELY Subs",
+      title: "Sağlıklı Atıştırmalık Abonelik Sistemi",
       description:
         "Sağlıklı atıştırmalık ve bar markaları için abonelik altyapısı: karma kutular, esnek teslimat sıklığı ve otomatik tahsilat.",
     },
@@ -265,7 +265,7 @@ export const additionalSubscriptionVerticalsContent: Record<
     key: "grocery",
     href: routes.subscriptions.grocery,
     meta: {
-      title: "Market alışverişi abonelikleri — RELY Subs",
+      title: "Market Abonelik Sistemi",
       description:
         "Temel gıda ve market ürünleri için abonelik altyapısı: düzenli sepet teslimatı, hazır paketler ve otomatik tahsilat.",
     },
@@ -384,7 +384,7 @@ export const additionalSubscriptionVerticalsContent: Record<
     key: "specialtyPantry",
     href: routes.subscriptions.specialtyPantry,
     meta: {
-      title: "Özel tüketim ürünleri abonelikleri — RELY Subs",
+      title: "Özel Tüketim Abonelik Sistemi",
       description:
         "Tahin, pekmez, bal ve kuruyemiş gibi özel ürünler için abonelik altyapısı: kiler paketleri, süreli planlar ve kampanya kodları.",
     },
@@ -503,7 +503,7 @@ export const additionalSubscriptionVerticalsContent: Record<
     key: "householdEssentials",
     href: routes.subscriptions.householdEssentials,
     meta: {
-      title: "Ev tüketim ürünleri abonelikleri — RELY Subs",
+      title: "Ev Tüketim Abonelik Sistemi",
       description:
         "Deterjan, temizlik ve ev bakım ürünleri için abonelik altyapısı: düzenli yenileme, ev bakım setleri ve otomatik tahsilat.",
     },
@@ -622,7 +622,7 @@ export const additionalSubscriptionVerticalsContent: Record<
     key: "functionalBeverages",
     href: routes.subscriptions.functionalBeverages,
     meta: {
-      title: "Sağlıklı içecek abonelikleri — RELY Subs",
+      title: "Sağlıklı İçecek Abonelik Sistemi",
       description:
         "Bitki çayı, kombucha ve fonksiyonel içecek markaları için abonelik altyapısı: karma paketler, deneme seçenekleri ve otomatik tahsilat.",
     },
@@ -741,7 +741,7 @@ export const additionalSubscriptionVerticalsContent: Record<
     key: "protein",
     href: routes.subscriptions.protein,
     meta: {
-      title: "Sağlıklı protein tozu abonelikleri — RELY Subs",
+      title: "Protein Abonelik Sistemi",
       description:
         "Protein tozu ve spor besini markaları için abonelik altyapısı: kullanım süresine uygun planlar, paketler ve otomatik tahsilat.",
     },
